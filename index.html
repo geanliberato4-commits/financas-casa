@@ -224,6 +224,35 @@ body.solo .only-casal{display:none!important}
 .chal .bar i.ok{background:var(--in)} .chal .bar i.warn{background:var(--gold)} .chal .bar i.bad{background:var(--out)}
 .chal-prev{font-size:13px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .chal-form{display:flex;flex-direction:column;gap:10px}
+/* Carteiras */
+.wallets{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#081633;border:1px solid var(--line);border-radius:14px;padding:4px}
+.wallets button{border:0;background:none;border-radius:10px;padding:9px 4px;font-weight:600;font-size:13.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.wallets button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wallets button svg.i{width:16px;height:16px}
+.wallets button[aria-pressed="true"]{background:var(--gold-grad);color:var(--on-accent)}
+.wallets.two{grid-template-columns:1fr 1fr}
+.hero.biz{background:radial-gradient(120% 90% at 100% 0%, rgba(245,190,40,.22) 0%, rgba(245,190,40,0) 55%), linear-gradient(160deg,#13306B 0%,#0A1C45 60%,#071533 100%)}
+.tag-biz{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(245,190,40,.1);border:1px solid var(--line-gold);border-radius:999px;padding:4px 10px;margin-bottom:12px;max-width:100%}
+.tag-biz svg.i{width:14px;height:14px}
+.flowbox{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.flowbox .side{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.flowbox .side b{font-size:15px;color:var(--ink)}
+.flowbox .arrow{color:var(--gold);font-size:22px}
+.tot-row{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.tot-row:first-child{border-top:0;padding-top:0}
+.tot-row:last-child{padding-bottom:0}
+.tot-row .t small{display:block;color:var(--muted);font-size:12px}
+.tot-row .v{font-weight:700;font-family:var(--display);font-size:16px;text-align:right;white-space:nowrap}
+.split{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:3px;background:var(--surface-2)}
+.split i{display:block;height:100%}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tab:not(.is-total) > #totalView{display:none!important}
+.tab.is-total > :not(#totalView){display:none!important}
+.tab.is-emp #spendCard,.tab.is-emp #chalCard{display:none!important}
+.emp-name{display:flex;gap:8px;align-items:center;width:100%}
+.emp-name input{font-size:15px;padding:9px 11px}
 /* Contas fixas */
 .check-row{flex-direction:row!important;align-items:flex-start;gap:12px!important;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);cursor:pointer}
 .check-row input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold);flex:none;padding:0}
@@ -409,18 +438,45 @@ input::placeholder{color:var(--faint)}
   </header>
 
   <main class="wrap">
+    <div class="wallets" id="walletBar" role="group" aria-label="Carteira" hidden>
+      <button type="button" data-w="pessoal" aria-pressed="true"><span data-icon="home"></span><span>Pessoal</span></button>
+      <button type="button" data-w="empresa" aria-pressed="false"><span data-icon="building"></span><span id="wEmpName">Empresa</span></button>
+      <button type="button" data-w="total" aria-pressed="false"><span data-icon="sum"></span><span>Total</span></button>
+    </div>
     <!-- ===== INÍCIO ===== -->
     <section class="tab" data-tab="inicio" aria-label="Início">
-      <div class="hero">
+      <div class="hero" id="hero">
         <div>
-          <div class="lbl">Saldo do mês</div>
+          <span class="tag-biz" id="bizTag" hidden></span>
+          <div class="lbl" id="heroLbl">Saldo do mês</div>
           <div class="saldo num sk" id="saldo">R$ 0,00</div>
         </div>
         <div class="flows">
-          <div class="flow"><div class="lbl"><span class="dot" style="background:var(--in)"></span>Entradas</div><b class="num sk" id="entM">R$ 0,00</b><small class="num" id="entCmp"></small></div>
-          <div class="flow"><div class="lbl"><span class="dot" style="background:var(--out)"></span>Saídas</div><b class="num sk" id="saiM">R$ 0,00</b><small class="num" id="saiCmp"></small></div>
+          <div class="flow"><div class="lbl"><span class="dot" style="background:var(--in)"></span><span id="entLbl">Entradas</span></div><b class="num sk" id="entM">R$ 0,00</b><small class="num" id="entCmp"></small></div>
+          <div class="flow"><div class="lbl"><span class="dot" style="background:var(--out)"></span><span id="saiLbl">Saídas</span></div><b class="num sk" id="saiM">R$ 0,00</b><small class="num" id="saiCmp"></small></div>
         </div>
         <div class="people num" id="people" hidden></div>
+      </div>
+
+      <div id="totalView" class="tab" style="gap:16px">
+        <div class="hero">
+          <div><div class="lbl">Sobra total do mês</div><div class="saldo num" id="tSaldo">R$ 0,00</div></div>
+          <div class="flows">
+            <div class="flow"><div class="lbl"><span class="dot" style="background:var(--in)"></span>Entrou de verdade</div><b class="num" id="tEnt">R$ 0,00</b><small>faturamento + ganhos de casa</small></div>
+            <div class="flow"><div class="lbl"><span class="dot" style="background:var(--out)"></span>Gasto de verdade</div><b class="num" id="tSai">R$ 0,00</b><small>empresa + casa</small></div>
+          </div>
+          <div class="people num" id="tRes"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Resultado de cada carteira</h2></div>
+          <div id="tRows"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Para onde foi o dinheiro</h2></div>
+          <div class="split" id="tSplit"></div>
+          <div class="legend2" id="tLegend"></div>
+        </div>
+        <p class="hint" style="text-align:center;margin:0">A retirada da empresa para casa aparece uma vez só, para não contar dinheiro duas vezes.</p>
       </div>
 
       <div class="card spend" id="spendCard" hidden>
@@ -457,7 +513,7 @@ input::placeholder{color:var(--faint)}
       <div class="card">
         <div class="card-head"><h2>Últimos 6 meses</h2><span id="chartHint"></span></div>
         <div class="chart" id="chart"></div>
-        <div class="legend"><span><i style="background:var(--in)"></i>Entradas</span><span><i style="background:var(--out)"></i>Saídas</span><span><i style="background:var(--gold)"></i>Guardado</span></div>
+        <div class="legend"><span><i style="background:var(--in)"></i>Entradas</span><span><i style="background:var(--out)"></i>Saídas</span><span><i style="background:var(--gold)"></i><span id="lg3">Guardado</span></span></div>
       </div>
 
       <div class="card">
@@ -585,6 +641,18 @@ input::placeholder{color:var(--faint)}
           <div class="t"><b>Esconder valores</b><small>Mostra R$ •••• no lugar dos números</small></div>
           <label class="switch"><input type="checkbox" id="hideSwitch" aria-label="Esconder valores"><span></span></label>
         </div>
+        <div class="set-row">
+          <div class="t"><b>Carteira Empresa</b><small>Separe o dinheiro da empresa do dinheiro de casa</small></div>
+          <label class="switch"><input type="checkbox" id="empSwitch" aria-label="Carteira Empresa"><span></span></label>
+        </div>
+        <div id="empMore" hidden>
+          <form class="set-row" id="empNameForm" style="flex-direction:column;align-items:stretch;gap:8px">
+            <b>Nome da empresa</b>
+            <div class="emp-name"><input id="empNome" maxlength="30" placeholder="Ex.: Júlia Design" autocomplete="off"><button class="chip-btn" type="submit">Salvar</button></div>
+          </form>
+          <button class="set-row" id="empCatBtn"><div class="t"><b>Categorias e limites da empresa</b><small>Serviços, Vendas, Fornecedores, Impostos…</small></div><span class="chev">›</span></button>
+          <p class="hint" style="margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:12px">O app organiza o dinheiro da empresa, mas não substitui um contador.</p>
+        </div>
         <button class="set-row" id="fixBtn"><div class="t"><b>Contas fixas</b><small id="fixHint">Aluguel, internet, salário: lançados sozinhos todo mês</small></div><span class="chev">›</span></button>
         <button class="set-row" id="cfgBtn"><div class="t"><b>Limites e categorias</b><small>Limite por mês e as suas categorias</small></div><span class="chev">›</span></button>
         <button class="set-row" id="exportBtn"><div class="t"><b>Baixar planilha</b><small>Todos os lançamentos, para Excel ou Google Planilhas</small></div><span class="chev">›</span></button>
@@ -653,6 +721,19 @@ input::placeholder{color:var(--faint)}
  </ul>
  <p>No começo de cada mês, o app lança sozinho no dia escolhido. Se o valor mudar num mês, como a conta de luz, edite só o lançamento daquele mês.</p>
  <p>Em <b>Contas fixas</b> você pode <b>Pausar</b> (para de lançar até você voltar), <b>Editar</b> ou <b>Tirar</b> (para de vez). O que já foi lançado continua.</p></div>
+        </details>
+        <details>
+          <summary><span class="ico"><span class="ico" data-icon="building"></span></span><span class="t">Pessoal + Empresa</span></summary>
+          <div class="body"><p>Para quem tem MEI ou empresa e quer separar o dinheiro da empresa do dinheiro de casa.</p>
+ <ol>
+   <li>Ligue em <b>Ajustes → Carteira Empresa</b> e dê o nome da empresa.</li>
+   <li>No topo do Início e dos Lançamentos aparece o seletor <b>Pessoal | Empresa | Total</b>.</li>
+   <li>Na <b>Empresa</b>, lance o faturamento (Entrada) e as despesas (Saída). O app mostra o <b>lucro do mês</b>.</li>
+   <li>Tirou dinheiro da empresa para casa? Use <b>Retirada</b>: sai da empresa e entra no pessoal com um lançamento só. Dá para deixar fixa, como um pró-labore.</li>
+   <li>A tela <b>Total</b> junta tudo e mostra quanto sobrou de verdade, sem contar a retirada duas vezes.</li>
+ </ol>
+ <p>A empresa tem as próprias categorias e contas fixas. Reserva, metas e desafio do mês continuam no Pessoal.</p>
+ <p>O app organiza o dinheiro, mas não substitui um contador.</p></div>
         </details>
         <details>
           <summary><span class="ico"><span class="ico" data-icon="list"></span></span><span class="t">Editar, excluir e desfazer</span></summary>
@@ -736,10 +817,18 @@ input::placeholder{color:var(--faint)}
 <div class="scrim" id="scrim" hidden>
   <form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="formTitle" novalidate>
     <h1 id="formTitle">Novo lançamento</h1>
+    <div class="wallets two" id="sheetWallet" role="group" aria-label="Carteira" hidden>
+      <button type="button" data-sw="pessoal" aria-pressed="true"><span data-icon="home"></span><span>Pessoal</span></button>
+      <button type="button" data-sw="empresa" aria-pressed="false"><span data-icon="building"></span><span id="swEmpName">Empresa</span></button>
+    </div>
     <div class="seg" role="group" aria-label="Tipo">
       <button type="button" data-tipo="entrada" aria-pressed="false">Entrada</button>
       <button type="button" data-tipo="saida" aria-pressed="true">Saída</button>
-      <button type="button" data-tipo="reserva" aria-pressed="false">Reserva</button>
+      <button type="button" data-tipo="reserva" aria-pressed="false" id="tipo3">Reserva</button>
+    </div>
+    <div id="retInfo" hidden>
+      <div class="flowbox"><div class="side"><span data-icon="building"></span><b id="retFrom">Empresa</b>sai o valor</div><div class="arrow">→</div><div class="side"><span data-icon="home"></span><b>Pessoal</b>entra o valor</div></div>
+      <p class="hint" style="margin:8px 0 0">Um lançamento só registra a saída na empresa e a entrada em casa. Na tela Total, esse valor não é contado duas vezes.</p>
     </div>
     <div class="seg two" id="resDir" role="group" aria-label="Guardar ou retirar" hidden>
       <button type="button" data-dir="1" aria-pressed="true">Guardei</button>
@@ -813,9 +902,14 @@ input::placeholder{color:var(--faint)}
     <div class="card-head"><h1 id="fixTitle">Contas fixas</h1><button type="button" class="chip-btn" id="fixNew">+ Nova</button></div>
     <p class="hint" style="margin:0">O app lança cada conta fixa sozinho, todo mês, no dia escolhido. Se o valor mudar num mês (como a conta de luz), é só editar o lançamento daquele mês.</p>
     <form class="adm-form" id="fixForm" hidden novalidate>
-      <div class="seg two" role="group" aria-label="Tipo">
+      <div class="wallets two" id="fxWallet" role="group" aria-label="Carteira" hidden>
+        <button type="button" data-fxw="pessoal" aria-pressed="true"><span data-icon="home"></span><span>Pessoal</span></button>
+        <button type="button" data-fxw="empresa" aria-pressed="false"><span data-icon="building"></span><span id="fxEmpName">Empresa</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Tipo" id="fxTipoSeg">
         <button type="button" data-fxtipo="saida" aria-pressed="true">Gasto</button>
         <button type="button" data-fxtipo="entrada" aria-pressed="false">Ganho</button>
+        <button type="button" data-fxtipo="retirada" aria-pressed="false" id="fxRetBtn">Retirada</button>
       </div>
       <label for="fxDesc">Nome<input id="fxDesc" maxlength="50" placeholder="Ex.: Aluguel" autocomplete="off"></label>
       <div class="row2">
@@ -823,7 +917,7 @@ input::placeholder{color:var(--faint)}
         <label for="fxDia">Todo dia<select id="fxDia"></select></label>
       </div>
       <div class="row2">
-        <label for="fxCat">Categoria<select id="fxCat"></select></label>
+        <label for="fxCat" id="fxCatWrap">Categoria<select id="fxCat"></select></label>
         <label for="fxQuem" class="only-casal">Quem<select id="fxQuem"></select></label>
       </div>
       <label for="fxInicio" id="fxInicioWrap">Começar a lançar<select id="fxInicio"><option value="0">Neste mês</option><option value="1">No mês que vem</option></select></label>
@@ -869,6 +963,13 @@ input::placeholder{color:var(--faint)}
     list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
     piggy:'<path d="M5 11.5C5 8 8.1 6 12 6c1.8 0 3.3.4 4.5 1.2L19 6v3.3c.8.7 1.3 1.6 1.5 2.7H22v3h-1.8c-.5 1-1.3 1.9-2.2 2.5V20h-3v-1.6c-.9.2-1.9.3-3 .3s-2.1-.1-3-.3V20H6v-2.4c-.6-.6-1-1.4-1-2.3"/><path d="M16 10.5h.01"/><path d="M3 10c0 1 .7 1.5 2 1.5"/>',
     repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+    building:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10 21v-3h4v3"/>',
+    sum:'<path d="M18 4H6l6 8-6 8h12"/>',
+    swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+    truck:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/>',
+    receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    megaphone:'<path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+    briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
     help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17h.01"/>',
     gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     plus:'<path d="M12 5v14M5 12h14"/>',
@@ -894,7 +995,12 @@ input::placeholder{color:var(--faint)}
     church:'<path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>',
     gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8S10.5 3 8 4s.5 4 4 4zM12 8s1.5-5 4-4-.5 4-4 4z"/>'
   };
-  const CAT_ICON = { mercado:"cart", alimentacao:"food", moradia:"house", contas:"bolt", transporte:"car", saude:"heart", lazer:"smile",
+  const CATS_EMP = {
+    saida: ["Fornecedores","Aluguel do espaço","Impostos","Funcionários","Marketing","Sistemas","Contador","Equipamentos","Transporte","Outros"],
+    entrada: ["Serviços","Vendas","Outros"]
+  };
+  const CAT_ICON = { "retirada da empresa":"swap", retirada:"swap", fornecedores:"truck", "aluguel do espaco":"house", impostos:"receipt", funcionarios:"kids",
+    marketing:"megaphone", sistemas:"laptop", contador:"book", equipamentos:"bag", servicos:"briefcase", mercado:"cart", alimentacao:"food", moradia:"house", contas:"bolt", transporte:"car", saude:"heart", lazer:"smile",
     educacao:"book", compras:"bag", filhos:"kids", pet:"paw", outros:"dots", salario:"wallet", "renda extra":"pluscircle",
     vendas:"tag", freela:"laptop", reserva:"piggy", igreja:"church", dizimo:"church", presentes:"gift" };
   const fold = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -923,7 +1029,8 @@ input::placeholder{color:var(--faint)}
   $("fab").innerHTML = svg("plus");
 
   // ================= Estado =================
-  let all = [];            // lançamentos
+  let rawAll = [];         // lançamentos como vêm do banco
+  let all = [];            // lançamentos da carteira que está na tela
   let goals = [];          // outras metas
   let fixas = [];          // contas fixas
   let members = [];        // [{nome}] as duas pessoas do casal
@@ -935,7 +1042,20 @@ input::placeholder{color:var(--faint)}
   let filtQuem = "", filtCat = "";
   let view = new Date(); view.setDate(1);
   let db = null, loaded = false;
-  const catsFor = t => (cfgCats && Array.isArray(cfgCats[t]) && cfgCats[t].length) ? cfgCats[t] : CATS[t];
+  // categorias por carteira: chaves "saida"/"entrada" (pessoal) e "saida_emp"/"entrada_emp" (empresa)
+  const catKey = (t,w) => w==="empresa" ? t+"_emp" : t;
+  const catsFor = (t, w="pessoal") => { const k = catKey(t,w); return (cfgCats && Array.isArray(cfgCats[k]) && cfgCats[k].length) ? cfgCats[k] : (w==="empresa" ? CATS_EMP : CATS)[t]; };
+  // ---------- carteiras ----------
+  let empresa = {ativa:false, nome:""}, wallet = "pessoal", curTab = "inicio";
+  const empOn = () => !!(empresa && empresa.ativa);
+  const empName = () => (empresa && empresa.nome) ? empresa.nome : "Empresa";
+  const effW = () => (!empOn() || ["reserva","ajustes","ajuda"].includes(curTab)) ? "pessoal" : wallet;
+  function derive(w){
+    if(w==="empresa") return rawAll.filter(x=>x.carteira==="empresa");
+    if(w==="total") return rawAll.slice();
+    return rawAll.filter(x=>(x.carteira||"pessoal")==="pessoal")
+      .concat(rawAll.filter(x=>x.tipo==="retirada").map(x=>({...x, tipo:"entrada", categoria:"Retirada da empresa", _ret:true})));
+  }
 
   function parseValor(s){
     s = String(s||"").trim().replace(/[R$\s]/g,"");
@@ -965,6 +1085,7 @@ input::placeholder{color:var(--faint)}
   const TITLES = {inicio:"Início", lancamentos:"Lançamentos", reserva:"Reserva", ajustes:"Ajustes", ajuda:"Como usar"};
   function go(t, push=true){
     if(!TITLES[t]) t = "inicio";
+    curTab = t;
     document.querySelectorAll("[data-tab]").forEach(s=>s.hidden = s.dataset.tab!==t);
     document.querySelectorAll("[data-go]").forEach(b=>{ if(b.dataset.go===t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
     $("tabTitle").textContent = TITLES[t];
@@ -972,6 +1093,7 @@ input::placeholder{color:var(--faint)}
     $("fab").hidden = t==="ajustes" || t==="ajuda" || !me;
     if(push && location.hash !== "#"+t) history.replaceState(null,"","#"+t);
     window.scrollTo(0,0);
+    render();
   }
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   $("avatarBtn").onclick = ()=>go("ajustes");
@@ -1007,8 +1129,23 @@ input::placeholder{color:var(--faint)}
 
   // ================= Render =================
   function render(){
+    const w = effW();
+    all = derive(w);
     const mk = monthKey(view);
     $("mLabel").textContent = cap(monthName(view,{month:"short"}))+" "+String(view.getFullYear()).slice(2);
+    // seletor de carteira
+    $("walletBar").hidden = !empOn() || !["inicio","lancamentos"].includes(curTab);
+    document.querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.w===w)));
+    ["wEmpName","swEmpName","fxEmpName"].forEach(id=>$(id).textContent = empName());
+    const tabIni = document.querySelector('[data-tab="inicio"]');
+    tabIni.classList.toggle("is-total", w==="total"); tabIni.classList.toggle("is-emp", w==="empresa");
+    const isEmp = w==="empresa";
+    $("hero").classList.toggle("biz", isEmp);
+    $("bizTag").hidden = !isEmp; if(isEmp) $("bizTag").innerHTML = svg("building")+esc(empName());
+    $("heroLbl").textContent = isEmp ? "Lucro da empresa no mês" : "Saldo do mês";
+    $("entLbl").textContent = isEmp ? "Faturamento" : "Entradas";
+    $("saiLbl").textContent = isEmp ? "Despesas" : "Saídas";
+    $("lg3").textContent = isEmp ? "Retirado" : "Guardado";
     const mes = inMonth(mk);
     const prev = inMonth(monthKey(new Date(view.getFullYear(), view.getMonth()-1, 1)));
     const ent = sumOf(mes,"entrada"), sai = sumOf(mes,"saida"), resMes = sumOf(mes,"reserva");
@@ -1020,10 +1157,18 @@ input::placeholder{color:var(--faint)}
     $("entCmp").textContent = loaded ? cmpTxt(ent, sumOf(prev,"entrada")) : "";
     $("saiCmp").textContent = loaded ? cmpTxt(sai, sumOf(prev,"saida")) : "";
 
-    const pp = {};
-    mes.filter(x=>x.tipo==="entrada").forEach(x=>{ const q=x.quem||"Sem nome"; pp[q]=(pp[q]||0)+x.valor; });
-    $("people").innerHTML = Object.entries(pp).sort((a,b)=>b[1]-a[1]).map(([q,v])=>`<span>${esc(q)} <b>${money(v)}</b></span>`).join("");
-    $("people").hidden = !Object.keys(pp).length || isSolo();
+    if(isEmp){
+      const ret = sumOf(mes,"retirada"), lucro = ent - sai;
+      $("saldo").textContent = money(lucro);
+      $("people").innerHTML = `<span>Retirado para o pessoal <b>${money(ret)}</b></span><span>Fica na empresa <b>${money(lucro-ret)}</b></span>`;
+      $("people").hidden = !loaded || (!ret && !ent && !sai);
+    } else {
+      const pp = {};
+      mes.filter(x=>x.tipo==="entrada").forEach(x=>{ const q=x.quem||"Sem nome"; pp[q]=(pp[q]||0)+x.valor; });
+      $("people").innerHTML = Object.entries(pp).sort((a,b)=>b[1]-a[1]).map(([q,v])=>`<span>${esc(q)} <b>${money(v)}</b></span>`).join("");
+      $("people").hidden = !Object.keys(pp).length || isSolo();
+    }
+    if(w==="total") renderTotal(mk);
 
     renderReserva(ent, resMes, sumOf(all,"reserva"));
     renderCats(mes, prev, sai);
@@ -1034,6 +1179,28 @@ input::placeholder{color:var(--faint)}
     renderGoals();
     renderSpend();
     renderChallenge();
+  }
+
+  function renderTotal(mk){
+    const it = rawAll.filter(x=>x.data.startsWith(mk));
+    const E = it.filter(x=>x.carteira==="empresa"), P = it.filter(x=>(x.carteira||"pessoal")==="pessoal");
+    const fat = sumOf(E,"entrada"), desp = sumOf(E,"saida"), ret = sumOf(E,"retirada");
+    const pin = sumOf(P,"entrada"), pout = sumOf(P,"saida"), res = sumOf(P,"reserva");
+    const lucro = fat - desp, fica = lucro - ret, psobra = pin + ret - pout - res;
+    const entrou = fat + pin, gasto = desp + pout, sobra = entrou - gasto - res;
+    $("tSaldo").textContent = money(sobra);
+    $("tEnt").textContent = money(entrou); $("tSai").textContent = money(gasto);
+    $("tRes").innerHTML = res ? `<span>Guardado na reserva <b>${money(res)}</b></span>` : "";
+    const sign = v => (v>=0?"+ ":"− ")+money(Math.abs(v));
+    const col = v => v>=0 ? "var(--in)" : "var(--out)";
+    $("tRows").innerHTML = `
+      <div class="tot-row"><div class="ico" style="background:var(--gold-soft);color:var(--gold)">${svg("building")}</div><div class="t"><b>${esc(empName())}</b><small class="num">lucro ${money(lucro)}${ret?` − retirada ${money(ret)}`:""}</small></div><div class="v num" style="color:${col(fica)}">${sign(fica)}</div></div>
+      <div class="tot-row"><div class="ico in">${svg("home")}</div><div class="t"><b>Pessoal</b><small>sobrou depois dos gastos${res?" e da reserva":""}</small></div><div class="v num" style="color:${col(psobra)}">${sign(psobra)}</div></div>
+      <div class="tot-row"><div class="ico" style="background:rgba(255,255,255,.05);color:var(--muted)">${svg("swap")}</div><div class="t"><b>Retiradas</b><small>passaram da empresa para casa e não contam duas vezes</small></div><div class="v num" style="color:var(--muted)">${money(ret)}</div></div>`;
+    const parts = [[desp,"#F5BE28","Despesas da empresa"],[pout,"var(--out)","Gastos da casa"],[Math.max(0,res),"#2F7BFF","Reserva"],[Math.max(0,sobra),"var(--in)","Sobra"]].filter(x=>x[0]>0);
+    const tot = parts.reduce((a,x)=>a+x[0],0);
+    $("tSplit").innerHTML = parts.map(([v,c])=>`<i style="flex:${v};background:${c}"></i>`).join("");
+    $("tLegend").innerHTML = tot ? parts.map(([v,c,n])=>`<span><i style="background:${c}"></i>${n} ${Math.round(v/tot*100)}%</span>`).join("") : `<span>Ainda sem lançamentos neste mês.</span>`;
   }
 
   function renderReserva(ent, resMes, resTotal){
@@ -1112,11 +1279,13 @@ input::placeholder{color:var(--faint)}
   }
 
   function itemHTML(x){
+    const isRet = x.tipo==="retirada";
     const cls = x.tipo==="entrada"?"in":x.tipo==="saida"?"out":"res";
-    const ic = x.tipo==="reserva" ? svg("piggy") : catIcon(x.categoria);
-    const sign = x.tipo==="entrada" ? "+" : x.tipo==="saida" ? "−" : (x.valor<0?"−":"+");
-    const title = x.descricao || (x.tipo==="reserva" ? (x.valor<0?"Retirada da reserva":"Guardado na reserva") : x.categoria);
-    const sub = [x.fixa_id?"Fixa":null, x.tipo==="reserva"?"Reserva":x.categoria, x.quem].filter(Boolean).join(" · ");
+    const ic = x.tipo==="reserva" ? svg("piggy") : isRet ? svg("swap") : catIcon(x.categoria);
+    const sign = x.tipo==="entrada" ? "+" : x.tipo==="saida" ? "−" : isRet ? (effW()==="total" ? "⇄" : "−") : (x.valor<0?"−":"+");
+    const title = x.descricao || (x.tipo==="reserva" ? (x.valor<0?"Retirada da reserva":"Guardado na reserva") : isRet ? "Retirada para o pessoal" : x.categoria);
+    const wTag = effW()==="total" ? (isRet ? "Empresa → Pessoal" : x.carteira==="empresa" ? empName() : "Pessoal") : null;
+    const sub = [wTag, x.fixa_id?"Fixa":null, x.tipo==="reserva"?"Reserva":isRet?null:x.categoria, x.quem].filter(Boolean).join(" · ");
     return `<button type="button" class="item" data-open="${esc(x.id)}"><div class="ico ${cls}">${ic}</div>
       <div class="t"><b>${esc(title)}</b><small>${esc(sub)}</small></div>
       <div class="v ${cls} num">${sign} ${hideVals?"R$ ••••":brl.format(Math.abs(x.valor))}</div></button>`;
@@ -1158,7 +1327,7 @@ input::placeholder{color:var(--faint)}
     if(!loaded){ $("chart").innerHTML = '<div class="sk-row" style="height:150px"></div>'; $("chartHint").innerHTML=""; return; }
     const ms = Array.from({length:6},(_,i)=>new Date(view.getFullYear(), view.getMonth()-5+i, 1));
     const data = ms.map(d=>{ const k=monthKey(d), it=inMonth(k);
-      return { d, k, e: sumOf(it,"entrada"), s: sumOf(it,"saida"), r: Math.max(0, sumOf(it,"reserva")) }; });
+      return { d, k, e: sumOf(it,"entrada"), s: sumOf(it,"saida"), r: Math.max(0, sumOf(it, effW()==="empresa" ? "retirada" : "reserva")) }; });
     const mx = Math.max(0, ...data.map(x=>Math.max(x.e,x.s,x.r)));
     if(mx<=0){ $("chart").innerHTML = `<p class="empty">O gráfico aparece quando houver lançamentos.</p>`; $("chartHint").innerHTML=""; return; }
     const pw = Math.pow(10, Math.floor(Math.log10(mx)));
@@ -1370,14 +1539,43 @@ input::placeholder{color:var(--faint)}
     toast(`Desafio: ${c} até ${brl.format(v)}`, async()=>{ desafio=old; render(); await saveConfig(); });
   });
 
+  // ================= Carteira Empresa =================
+  $("empSwitch").addEventListener("change", async e=>{
+    empresa = {...empresa, ativa: e.target.checked};
+    if(empresa.ativa && !empresa.nome){ $("empMore").hidden = false; $("empNome").focus(); }
+    $("empMore").hidden = !empresa.ativa;
+    if(!empresa.ativa) wallet = "pessoal";
+    render(); await saveConfig();
+    toast(empresa.ativa ? "Carteira Empresa ligada. O seletor aparece no Início." : "Carteira Empresa desligada. Os dados da empresa continuam guardados.");
+  });
+  $("empNameForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    empresa = {...empresa, nome: $("empNome").value.trim().slice(0,30)};
+    render(); await saveConfig(); toast("Nome da empresa salvo"); $("empNome").blur();
+  });
+  document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
+    wallet = b.dataset.w; try{ localStorage.setItem("fin-wallet-"+(conta?conta.usuario:""), wallet); }catch(_){}
+    filtCat = ""; render(); window.scrollTo(0,0);
+  });
+
   // ================= Contas fixas =================
-  let fxTipo = "saida", fxEditing = null, fxDelPending = null;
+  let fxTipo = "saida", fxEditing = null, fxDelPending = null, fxW = "pessoal";
+  function setFxWallet(w){
+    fxW = w==="empresa" ? "empresa" : "pessoal";
+    document.querySelectorAll("[data-fxw]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.fxw===fxW)));
+    $("fxRetBtn").hidden = fxW!=="empresa";
+    $("fxTipoSeg").style.gridTemplateColumns = fxW==="empresa" ? "repeat(3,1fr)" : "1fr 1fr";
+    if(fxTipo==="retirada" && fxW!=="empresa") fxTipo = "saida";
+    setFxTipo(fxTipo); $("fxCat").selectedIndex = 0;
+  }
   $("fxDia").innerHTML = Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
   function setFxTipo(t, keepCat){
     fxTipo = t;
     document.querySelectorAll("[data-fxtipo]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.fxtipo===t)));
+    $("fxCatWrap").hidden = t==="retirada";
+    if(t==="retirada"){ $("fxCat").innerHTML = "<option>Retirada</option>"; return; }
     const cur = keepCat || $("fxCat").value;
-    const cats = catsFor(t).slice(); if(keepCat && !cats.includes(keepCat)) cats.push(keepCat);
+    const cats = catsFor(t, fxW).slice(); if(keepCat && !cats.includes(keepCat)) cats.push(keepCat);
     $("fxCat").innerHTML = cats.map(c=>`<option${c===cur?" selected":""}>${esc(c)}</option>`).join("");
   }
   function drawFixas(){
@@ -1388,11 +1586,11 @@ input::placeholder{color:var(--faint)}
     const ord = fixas.slice().sort((a,b)=>(b.ativa-a.ativa) || (a.tipo===b.tipo?0:(a.tipo==="saida"?-1:1)) || a.dia-b.dia);
     $("fixList").innerHTML = `<div class="fx-sum num"><span>Gastos fixos <b>${money(gastos)}</b>/mês</span>${ganhos?`<span>Ganhos fixos <b>${money(ganhos)}</b>/mês</span>`:""}</div>` +
       ord.map(f=>{
-        const cls = f.tipo==="entrada"?"in":"out";
+        const cls = f.tipo==="entrada"?"in":f.tipo==="retirada"?"res":"out";
         return `<div class="fx-row${f.ativa?"":" off"}">
-          <div class="ico ${cls}">${catIcon(f.categoria)}</div>
-          <div class="t"><b>${esc(f.descricao)}</b><small>todo dia ${f.dia} · ${esc(f.categoria||"")}${f.quem && !isSolo()?" · "+esc(f.quem):""}${f.ativa?"":" · pausada"}</small></div>
-          <div class="v ${cls} num">${f.tipo==="entrada"?"+":"−"} ${money(Number(f.valor))}</div>
+          <div class="ico ${cls}">${f.tipo==="retirada"?svg("swap"):catIcon(f.categoria)}</div>
+          <div class="t"><b>${esc(f.descricao)}</b><small>${f.carteira==="empresa"?esc(empName())+" · ":""}todo dia ${f.dia} · ${f.tipo==="retirada"?"Retirada para o pessoal":esc(f.categoria||"")}${f.quem && !isSolo()?" · "+esc(f.quem):""}${f.ativa?"":" · pausada"}</small></div>
+          <div class="v ${cls} num">${f.tipo==="entrada"?"+":f.tipo==="retirada"?"⇄":"−"} ${money(Number(f.valor))}</div>
           <div class="fx-acts">
             <button type="button" class="chip-btn" data-fxedit="${esc(f.id)}">Editar</button>
             <button type="button" class="chip-btn" data-fxtoggle="${esc(f.id)}">${f.ativa?"Pausar":"Voltar a lançar"}</button>
@@ -1408,8 +1606,11 @@ input::placeholder{color:var(--faint)}
     fxEditing = f || null;
     $("fixForm").hidden = false; $("fxErr").textContent = "";
     $("fxQuem").innerHTML = members.map(m=>`<option>${esc(m.nome)}</option>`).join("") + (isSolo()?"":"<option>Os dois</option>");
-    setFxTipo(f ? f.tipo : "saida", f ? f.categoria : null);
-    if(!f){ $("fxCat").value = fxTipo==="saida" ? (catsFor("saida").includes("Moradia")?"Moradia":catsFor("saida")[0]) : catsFor("entrada")[0]; }
+    $("fxWallet").hidden = !empOn();
+    fxTipo = f ? f.tipo : "saida";
+    setFxWallet(f ? (f.carteira||"pessoal") : (effW()==="empresa" ? "empresa" : "pessoal"));
+    setFxTipo(fxTipo, f ? f.categoria : null);
+    if(!f && fxTipo==="saida" && fxW==="pessoal" && catsFor("saida").includes("Moradia")) $("fxCat").value = "Moradia";
     $("fxDesc").value = f ? f.descricao : "";
     $("fxValor").value = f ? Number(f.valor).toFixed(2).replace(".",",") : "";
     $("fxDia").value = String(f ? f.dia : new Date().getDate());
@@ -1423,13 +1624,17 @@ input::placeholder{color:var(--faint)}
   $("fixScrim").addEventListener("click", e=>{ if(e.target===$("fixScrim")) $("fixScrim").hidden = true; });
   $("fixNew").onclick = ()=>openFixForm();
   $("fxCancel").onclick = ()=>{ $("fixForm").hidden = true; };
-  $("fixForm").addEventListener("click", e=>{ const b=e.target.closest("[data-fxtipo]"); if(b){ setFxTipo(b.dataset.fxtipo); $("fxCat").selectedIndex=0; } });
+  $("fixForm").addEventListener("click", e=>{
+    const b=e.target.closest("[data-fxtipo]"); if(b){ setFxTipo(b.dataset.fxtipo); if(b.dataset.fxtipo!=="retirada") $("fxCat").selectedIndex=0; return; }
+    const w=e.target.closest("[data-fxw]"); if(w) setFxWallet(w.dataset.fxw);
+  });
   $("fixForm").addEventListener("submit", async e=>{
     e.preventDefault();
     const desc = $("fxDesc").value.trim(), v = parseValor($("fxValor").value), dia = Number($("fxDia").value);
     if(!desc){ $("fxErr").textContent = "Dê um nome, por exemplo Aluguel."; return; }
     if(!(v>0)){ $("fxErr").textContent = "Digite o valor, por exemplo 1.500,00."; return; }
-    const row = { tipo:fxTipo, descricao:desc.slice(0,50), valor:v, dia, categoria:$("fxCat").value, quem: isSolo() ? (me?me.nome:"") : $("fxQuem").value };
+    const row = { tipo:fxTipo, descricao:desc.slice(0,50), valor:v, dia, categoria: fxTipo==="retirada" ? "Retirada" : $("fxCat").value,
+      quem: isSolo() ? (me?me.nome:"") : $("fxQuem").value, carteira: fxTipo==="retirada" ? "empresa" : fxW };
     $("fxSave").disabled = true;
     let res;
     if(fxEditing){
@@ -1475,7 +1680,7 @@ input::placeholder{color:var(--faint)}
       const f = fixas.find(x=>x.id===id);
       const r = await db.from("fin_fixas").delete().eq("id", id);
       if(r.error){ toast("Não deu para tirar. Confira a internet."); return; }
-      fixas = fixas.filter(x=>x.id!==id); all.forEach(x=>{ if(x.fixa_id===id) x.fixa_id=null; }); drawFixas(); render();
+      fixas = fixas.filter(x=>x.id!==id); rawAll.forEach(x=>{ if(x.fixa_id===id) x.fixa_id=null; }); drawFixas(); render();
       toast(`${f?f.descricao:"Conta fixa"} tirada das contas fixas`);
     }
   });
@@ -1487,13 +1692,13 @@ input::placeholder{color:var(--faint)}
   $("filtCat").addEventListener("change", e=>{ filtCat = e.target.value; render(); });
   document.addEventListener("click", e=>{
     const o = e.target.closest("[data-open]"); if(!o) return;
-    const x = all.find(i=>i.id===o.dataset.open); if(x) openSheet(x);
+    const x = rawAll.find(i=>i.id===o.dataset.open); if(x) openSheet(x);
   });
 
   // ================= Configuração da reserva =================
   async function saveConfig(){
     if(!db) return;
-    const {error} = await db.from("fin_config").update({percentual:pct, meta:goal, limites, categorias: cfgCats || {}, desafio}).eq("conta_id", uid);
+    const {error} = await db.from("fin_config").update({percentual:pct, meta:goal, limites, categorias: cfgCats || {}, desafio, empresa}).eq("conta_id", uid);
     if(error) toast("Não deu para salvar. Confira a internet.");
   }
   $("pctEditBtn").onclick = ()=>{ $("pctInput").value = pct; $("pctForm").hidden=false; $("pctEditBtn").hidden=true; $("pctInput").focus(); };
@@ -1518,7 +1723,19 @@ input::placeholder{color:var(--faint)}
   });
 
   // ================= Folha de lançamento =================
-  let tipo="saida", dir=1, cat=null, editing=null;
+  let tipo="saida", dir=1, cat=null, editing=null, sheetW="pessoal";
+  function setSheetWallet(w){
+    sheetW = (w==="empresa" && (empOn() || (editing && editing.carteira==="empresa"))) ? "empresa" : "pessoal";
+    document.querySelectorAll("[data-sw]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.sw===sheetW)));
+    $("sheetWallet").hidden = !empOn();
+    const t3 = $("tipo3");
+    t3.dataset.tipo = sheetW==="empresa" ? "retirada" : "reserva";
+    t3.textContent = sheetW==="empresa" ? "Retirada" : "Reserva";
+    $("retFrom").textContent = empName();
+    if((tipo==="reserva" && sheetW==="empresa") || (tipo==="retirada" && sheetW==="pessoal")) tipo = "saida";
+    setTipo(tipo);
+  }
+  document.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>setSheetWallet(b.dataset.sw));
   $("fParc").innerHTML = Array.from({length:24},(_,i)=>`<option value="${i+1}">${i===0?"À vista":(i+1)+"x"}</option>`).join("");
   function fillQuem(){
     const names = isSolo() ? members.map(m=>m.nome) : members.map(m=>m.nome).concat(["Os dois"]);
@@ -1530,6 +1747,7 @@ input::placeholder{color:var(--faint)}
     const n = Number($("fParc").value)||1;
     const show = tipo==="saida" && !editing;
     $("fixWrap").hidden = !!editing || tipo==="reserva" || n>1;
+    $("fixWrap").querySelector("small").textContent = tipo==="retirada" ? "Pró-labore fixo: o app lança sozinho todo mês, no mesmo dia" : "Conta fixa: o app lança sozinho todo mês, no mesmo dia";
     if($("fixWrap").hidden) $("fFixa").checked = false;
     $("parcWrap").style.opacity = $("fFixa").checked ? .4 : 1; $("fParc").disabled = $("fFixa").checked;
     $("parcWrap").hidden = !show;
@@ -1544,9 +1762,11 @@ input::placeholder{color:var(--faint)}
     tipo=t;
     document.querySelectorAll("[data-tipo]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.tipo===t)));
     $("resDir").hidden = t!=="reserva";
-    $("catWrap").hidden = t==="reserva";
-    cat = t==="reserva" ? null : catsFor(t)[0];
-    $("pills").innerHTML = t==="reserva" ? "" : catsFor(t).map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${catIcon(c)}${esc(c)}</button>`).join("")
+    $("retInfo").hidden = t!=="retirada";
+    const semCat = t==="reserva" || t==="retirada";
+    $("catWrap").hidden = semCat;
+    cat = semCat ? null : catsFor(t, sheetW)[0];
+    $("pills").innerHTML = semCat ? "" : catsFor(t, sheetW).map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${catIcon(c)}${esc(c)}</button>`).join("")
       + `<button type="button" class="add-cat" data-newcat="1">+ Nova</button>`;
     $("newCatRow").hidden = true;
     const it = inMonth(monthKey(new Date()));
@@ -1570,18 +1790,18 @@ input::placeholder{color:var(--faint)}
     if(e.target.closest("[data-newcat]")){ $("newCatRow").hidden=false; $("newCatInput").value=""; $("newCatInput").focus(); return; }
     const b=e.target.closest("[data-cat]"); if(b) selectCat(b.dataset.cat);
   });
-  async function addCategory(t, name){
+  async function addCategory(t, name, w="pessoal"){
     name = String(name||"").trim().replace(/\s+/g," ").slice(0,24);
     if(!name) return null;
-    const list = catsFor(t).slice();
+    const list = catsFor(t, w).slice();
     const exist = list.find(c=>fold(c)===fold(name));
     if(exist) return exist;
     list.splice(list[list.length-1]==="Outros" ? list.length-1 : list.length, 0, name);
-    cfgCats = { saida: catsFor("saida").slice(), entrada: catsFor("entrada").slice(), [t]: list };
+    cfgCats = { ...(cfgCats||{}), [catKey(t,w)]: list };
     await saveConfig();
     return name;
   }
-  $("newCatOk").onclick = async ()=>{ const n = await addCategory(tipo, $("newCatInput").value); if(!n) return; setTipo(tipo); selectCat(n); toast(`Categoria ${n} criada`); };
+  $("newCatOk").onclick = async ()=>{ const n = await addCategory(tipo, $("newCatInput").value, sheetW); if(!n) return; setTipo(tipo); selectCat(n); toast(`Categoria ${n} criada`); };
   $("newCatInput").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("newCatOk").click(); } });
 
   function openSheet(x, preset){
@@ -1595,6 +1815,7 @@ input::placeholder{color:var(--faint)}
     fillQuem();
     const src = editing || preset;
     if(src){
+      tipo = src.tipo; setSheetWallet(src.carteira || (src.tipo==="retirada" ? "empresa" : "pessoal"));
       setTipo(src.tipo);
       if(src.categoria && src.tipo!=="reserva") selectCat(src.categoria);
       setDir(src.valor<0 ? -1 : 1);
@@ -1608,7 +1829,7 @@ input::placeholder{color:var(--faint)}
       setDir(1);
       $("fValor").value=""; $("fDesc").value=""; $("fData").value=todayStr();
       if(me) $("fQuem").value = me.nome;
-      setTipo(tipo);
+      setSheetWallet(effW()==="empresa" ? "empresa" : "pessoal");
     }
     updParc();
     $("scrim").hidden=false;
@@ -1625,14 +1846,16 @@ input::placeholder{color:var(--faint)}
     const last = new Date(y, m-1+i+1, 0).getDate();
     return ymd(new Date(y, m-1+i, Math.min(d,last)));
   }
-  const RAW_FIELDS = ["id","conta_id","tipo","valor","categoria","descricao","data","quem","criado_por","criado_em","grupo","parcela","parcelas","fixa_id","fixa_mes"];
+  const RAW_FIELDS = ["id","conta_id","carteira","tipo","valor","categoria","descricao","data","quem","criado_por","criado_em","grupo","parcela","parcelas","fixa_id","fixa_mes"];
   const raw = x => Object.fromEntries(RAW_FIELDS.filter(k=>x[k]!==undefined).map(k=>[k,x[k]]));
-  function upsertLocal(rows){ rows.forEach(r=>{ const n=normRow(r); all = all.filter(x=>x.id!==n.id).concat(n); }); render(); }
+  function upsertLocal(rows){ rows.forEach(r=>{ const n=normRow(r); rawAll = rawAll.filter(x=>x.id!==n.id).concat(n); }); render(); }
 
   // Grava um lançamento (novo, parcelado ou edição) e mostra aviso com Desfazer
   async function saveEntry(e){
-    const doc = { tipo:e.tipo, valor: e.tipo==="reserva" ? e.valor*e.dir : e.valor, categoria: e.tipo==="reserva" ? "Reserva" : e.cat,
-      descricao: e.desc, data: e.data, quem: e.quem };
+    const carteira = e.tipo==="retirada" ? "empresa" : e.tipo==="reserva" ? "pessoal" : (e.carteira || "pessoal");
+    const doc = { tipo:e.tipo, valor: e.tipo==="reserva" ? e.valor*e.dir : e.valor,
+      categoria: e.tipo==="reserva" ? "Reserva" : e.tipo==="retirada" ? "Retirada" : e.cat,
+      descricao: e.desc, data: e.data, quem: e.quem, carteira };
     if(e.editing){
       const old = raw(e.editing);
       if(e.editing.grupo){ const base = e.desc.replace(/\s*\(\d+\/\d+\)$/,"") || doc.categoria; doc.descricao = `${base} (${e.editing.parcela}/${e.editing.parcelas})`; }
@@ -1650,8 +1873,8 @@ input::placeholder{color:var(--faint)}
     if(e.fixa && e.tipo!=="reserva"){
       const [fy,fm,fd] = e.data.split("-").map(Number);
       const mesIni = `${fy}-${pad(fm)}-01`;
-      const fr = await db.from("fin_fixas").insert({ tipo:e.tipo, descricao: e.desc || doc.categoria, categoria: doc.categoria, valor: e.valor,
-        dia: fd, quem: e.quem, inicio: mesIni, ultimo_mes: mesIni }).select().single();
+      const fr = await db.from("fin_fixas").insert({ tipo:e.tipo, descricao: e.desc || (e.tipo==="retirada" ? "Pró-labore" : doc.categoria), categoria: doc.categoria, valor: e.valor,
+        dia: fd, quem: e.quem, inicio: mesIni, ultimo_mes: mesIni, carteira }).select().single();
       if(fr.error) throw fr.error;
       fixaCriada = fr.data; fixas = fixas.filter(f=>f.id!==fixaCriada.id).concat(fixaCriada);
       doc.fixa_id = fixaCriada.id; doc.fixa_mes = `${fy}-${pad(fm)}`;
@@ -1673,12 +1896,12 @@ input::placeholder{color:var(--faint)}
       const r = await db.from("fin_lancamentos").delete().in("id", ids);
       if(r.error) throw r.error;
       if(fixaCriada){ await db.from("fin_fixas").delete().eq("id", fixaCriada.id); fixas = fixas.filter(f=>f.id!==fixaCriada.id); }
-      all = all.filter(x=>!ids.includes(x.id)); render();
+      rawAll = rawAll.filter(x=>!ids.includes(x.id)); render();
     });
   }
   async function deleteRows(list, msg){
     const ids = list.map(x=>x.id), backup = list.map(raw);
-    all = all.filter(x=>!ids.includes(x.id)); render();
+    rawAll = rawAll.filter(x=>!ids.includes(x.id)); render();
     const {error} = await db.from("fin_lancamentos").delete().in("id", ids);
     if(error){ toast("Não deu para excluir. Confira a internet."); loadAll(); return; }
     toast(msg, async()=>{
@@ -1687,7 +1910,7 @@ input::placeholder{color:var(--faint)}
     });
   }
   $("delOne").onclick = ()=>{ const x=editing; closeSheet(); if(x) deleteRows([x], "Lançamento excluído"); };
-  $("delAll").onclick = ()=>{ const x=editing; closeSheet(); if(x) deleteRows(all.filter(i=>i.grupo===x.grupo), `${x.parcelas} parcelas excluídas`); };
+  $("delAll").onclick = ()=>{ const x=editing; closeSheet(); if(x) deleteRows(rawAll.filter(i=>i.grupo===x.grupo), `${x.parcelas} parcelas excluídas`); };
 
   $("form").addEventListener("submit", async ev=>{
     ev.preventDefault();
@@ -1697,7 +1920,7 @@ input::placeholder{color:var(--faint)}
     $("fSave").disabled=true;
     try{
       await saveEntry({ tipo, valor:v, dir, cat, desc:$("fDesc").value.trim().slice(0,70), data:$("fData").value||todayStr(),
-        quem:$("fQuem").value, parcelas: Number($("fParc").value)||1, editing, fixa: !editing && $("fFixa").checked });
+        quem:$("fQuem").value, parcelas: Number($("fParc").value)||1, editing, fixa: !editing && $("fFixa").checked, carteira: sheetW });
       closeSheet();
     }catch(err){ $("fErr").textContent = "Não deu para salvar agora. Confira a internet e tente de novo."; }
     finally{ $("fSave").disabled=false; }
@@ -1723,14 +1946,16 @@ input::placeholder{color:var(--faint)}
   function parseQuick(text){
     const toks = text.trim().split(/\s+/).filter(Boolean);
     if(!toks.length) return null;
-    const r = { tipo:"saida", dir:1, valor:NaN, cat:null, data:todayStr(), quem:null, parcelas:1, desc:"" };
+    const qw = effW()==="empresa" ? "empresa" : "pessoal";
+    const r = { tipo:"saida", dir:1, valor:NaN, cat:null, data:todayStr(), quem:null, parcelas:1, desc:"", carteira:qw };
     const f = toks.map(fold), used = new Array(toks.length).fill(false);
     const now = new Date();
     const joined = " "+f.join(" ")+" ";
-    if(/ (tirei|retirei|saquei|resgatei) /.test(joined) && / reserva /.test(joined)){ r.tipo="reserva"; r.dir=-1; }
+    if(qw==="empresa" && / (retirada|retirei|prolabore|pro-labore|pro|labore|tirei|saque|saquei) /.test(joined) && !/ (paguei|gastei|comprei) /.test(joined)){ r.tipo="retirada"; }
+    else if(qw==="pessoal" && / (tirei|retirei|saquei|resgatei) /.test(joined) && / reserva /.test(joined)){ r.tipo="reserva"; r.dir=-1; }
     else if(/ (guardei|guardar|poupei|reserva) /.test(joined)) r.tipo="reserva";
     else if(/ (recebi|ganhei|entrou|caiu|recebimento|salario|vendi) /.test(joined)) r.tipo="entrada";
-    f.forEach((w,i)=>{ if(TYPE_WORDS.includes(w) || (w==="da" && f[i+1]==="reserva")) used[i]=true; });
+    f.forEach((w,i)=>{ if(TYPE_WORDS.includes(w) || (w==="da" && f[i+1]==="reserva") || (r.tipo==="retirada" && ["retirada","prolabore","pro-labore","pro","labore","saque","para","casa","o","pessoal"].includes(w))) used[i]=true; });
     // data
     f.forEach((w,i)=>{
       if(w==="hoje") used[i]=true;
@@ -1765,11 +1990,14 @@ input::placeholder{color:var(--faint)}
       if(w==="dois" && (f[i-1]==="os"||f[i-1]==="nos")){ r.quem="Os dois"; used[i]=used[i-1]=true; }
     });
     // categoria: nome exato primeiro, depois palavras parecidas
-    if(r.tipo!=="reserva"){
-      const list = catsFor(r.tipo);
+    if(r.tipo==="retirada"){ r.cat = "Retirada"; }
+    else if(r.tipo!=="reserva"){
+      const list = catsFor(r.tipo, qw);
       f.forEach((w,i)=>{ if(r.cat||used[i]) return; const c=list.find(c=>fold(c)===w); if(c){ r.cat=c; used[i]=true; } });
       if(!r.cat){ const syn = SYN[r.tipo]; f.forEach(w=>{ if(r.cat) return; for(const c in syn){ if(list.includes(c) && syn[c].includes(w)){ r.cat=c; return; } } }); }
       if(!r.cat && r.tipo==="entrada" && / salario /.test(joined)) r.cat = list.find(c=>fold(c)==="salario") || null;
+      if(!r.cat && qw==="empresa"){ const EW = {Fornecedores:["fornecedor","material","mercadoria","estoque"],Impostos:["das","imposto","impostos","taxa"],"Serviços":["servico","cliente","projeto"],Vendas:["venda","vendas","vendi"],Marketing:["anuncio","instagram","trafego"],Sistemas:["sistema","assinatura","software"],"Aluguel do espaço":["aluguel"],Contador:["contador","contabilidade"]};
+        f.forEach(w=>{ if(r.cat) return; for(const c in EW){ if(list.includes(c) && EW[c].includes(w)){ r.cat=c; return; } } }); }
       if(!r.cat) r.cat = list.includes("Outros") ? "Outros" : list[list.length-1];
     }
     const rest = toks.filter((t,i)=>!used[i] && !STOP.has(f[i]));
@@ -1785,10 +2013,12 @@ input::placeholder{color:var(--faint)}
     $("quickBtn").disabled = !ok;
     if(!r){ $("quickPrev").hidden = true; return; }
     const cls = r.tipo==="entrada"?"in":r.tipo==="saida"?"out":"res";
-    const tipoTxt = r.tipo==="entrada"?"Entrada":r.tipo==="saida"?"Saída":(r.dir<0?"Tirar da reserva":"Guardar na reserva");
+    const _w = r.carteira;
+    const tipoTxt = r.tipo==="retirada" ? "Retirada para o pessoal" : r.tipo==="entrada"?"Entrada":r.tipo==="saida"?"Saída":(r.dir<0?"Tirar da reserva":"Guardar na reserva");
     const chips = [`<span class="pchip ${cls}">${tipoTxt}</span>`,
       `<span class="pchip num">${ok ? (r.parcelas>1 ? `${r.parcelas}x de ${brl.format(r.valor/r.parcelas)}` : brl.format(r.valor)) : "falta o valor"}</span>`];
-    if(r.cat) chips.push(`<span class="pchip">${esc(r.cat)}</span>`);
+    if(r.cat && r.tipo!=="retirada") chips.push(`<span class="pchip">${esc(r.cat)}</span>`);
+    if(empOn()) chips.unshift(`<span class="pchip">${esc(_w==="empresa"?empName():"Pessoal")}</span>`);
     if(r.desc) chips.push(`<span class="pchip">${esc(r.desc)}</span>`);
     chips.push(`<span class="pchip">${r.data===todayStr()?"hoje":esc(fmtDay(r.data))}</span>`);
     if(r.quem) chips.push(`<span class="pchip">${esc(r.quem)}</span>`);
@@ -1799,7 +2029,7 @@ input::placeholder{color:var(--faint)}
   $("quickPrev").addEventListener("click", e=>{
     if(e.target.id!=="quickAdjust" || !quickParsed) return;
     const r = quickParsed;
-    openSheet(null, { tipo:r.tipo, categoria:r.cat, valor:(r.valor||0)*(r.tipo==="reserva"?r.dir:1), descricao:r.desc, data:r.data, quem:r.quem, parcelas:r.parcelas });
+    openSheet(null, { carteira:r.carteira, tipo:r.tipo, categoria:r.cat, valor:(r.valor||0)*(r.tipo==="reserva"?r.dir:1), descricao:r.desc, data:r.data, quem:r.quem, parcelas:r.parcelas });
     $("quickInput").value=""; quickParsed=null; $("quickPrev").hidden=true; $("quickBtn").disabled=true;
   });
   $("quickForm").addEventListener("submit", async e=>{
@@ -1807,7 +2037,7 @@ input::placeholder{color:var(--faint)}
     const r = quickParsed; if(!r || !(r.valor>0) || !db) return;
     $("quickBtn").disabled = true;
     try{
-      await saveEntry({ tipo:r.tipo, valor:r.valor, dir:r.dir, cat:r.cat, desc:r.desc, data:r.data, quem:r.quem, parcelas:r.parcelas });
+      await saveEntry({ tipo:r.tipo, valor:r.valor, dir:r.dir, cat:r.cat, desc:r.desc, data:r.data, quem:r.quem, parcelas:r.parcelas, carteira:r.carteira });
       $("quickInput").value=""; quickParsed=null; $("quickPrev").hidden=true; $("quickInput").blur();
     }catch(err){ toast("Não deu para salvar. Confira a internet."); $("quickBtn").disabled=false; }
   });
@@ -1828,11 +2058,16 @@ input::placeholder{color:var(--faint)}
       if(v>0) draft.lim[c]=v; else delete draft.lim[c];
     });
   }
-  $("cfgBtn").onclick = ()=>{
-    draft = { saida: catsFor("saida").slice(), entrada: catsFor("entrada").slice(), lim: {...limites} };
+  let cfgW = "pessoal";
+  function openCfg(w){
+    cfgW = w;
+    $("cfgTitle").textContent = w==="empresa" ? `Categorias de ${empName()}` : "Limites e categorias";
+    draft = { saida: catsFor("saida", w).slice(), entrada: catsFor("entrada", w).slice(), lim: {...limites} };
     $("cfgErr").textContent=""; $("cfgNewName").value="";
     drawCfg(); $("cfgScrim").hidden=false;
-  };
+  }
+  $("cfgBtn").onclick = ()=>openCfg("pessoal");
+  $("empCatBtn").onclick = ()=>openCfg("empresa");
   $("cfgForm").addEventListener("click", e=>{
     const b = e.target.closest("[data-rm]"); if(!b) return;
     readLims();
@@ -1855,7 +2090,7 @@ input::placeholder{color:var(--faint)}
   $("cfgScrim").addEventListener("click", e=>{ if(e.target===$("cfgScrim")) $("cfgScrim").hidden=true; });
   $("cfgForm").addEventListener("submit", async e=>{
     e.preventDefault(); readLims();
-    cfgCats = { saida: draft.saida, entrada: draft.entrada }; limites = draft.lim;
+    cfgCats = { ...(cfgCats||{}), [catKey("saida",cfgW)]: draft.saida, [catKey("entrada",cfgW)]: draft.entrada }; limites = draft.lim;
     $("cfgScrim").hidden=true; render();
     await saveConfig(); toast("Limites e categorias salvos");
   });
@@ -1930,10 +2165,11 @@ input::placeholder{color:var(--faint)}
   $("exportBtn").onclick = ()=>{
     const rows = all.slice().sort((a,b)=>a.data.localeCompare(b.data));
     const q = v => `"${String(v??"").replace(/"/g,'""')}"`;
-    const tipoTxt = {entrada:"Entrada", saida:"Saída", reserva:"Reserva"};
-    const lines = [["Data","Tipo","Categoria","Descrição","Quem","Valor"].map(q).join(";")]
-      .concat(rows.map(x=>{ const [yy,mm,dd]=x.data.split("-"); const v = x.tipo==="saida" ? -x.valor : x.valor;
-        return [`${dd}/${mm}/${yy}`, tipoTxt[x.tipo]||x.tipo, x.categoria, x.descricao, x.quem, v.toFixed(2).replace(".",",")].map(q).join(";"); }));
+    const rowsAll = rawAll.slice().sort((a,b)=>a.data.localeCompare(b.data));
+    const tipoTxt = {entrada:"Entrada", saida:"Saída", reserva:"Reserva", retirada:"Retirada para o pessoal"};
+    const lines = [["Data","Carteira","Tipo","Categoria","Descrição","Quem","Valor"].map(q).join(";")]
+      .concat(rowsAll.map(x=>{ const [yy,mm,dd]=x.data.split("-"); const v = (x.tipo==="saida"||x.tipo==="retirada") ? -x.valor : x.valor;
+        return [`${dd}/${mm}/${yy}`, x.carteira==="empresa" ? empName() : "Pessoal", tipoTxt[x.tipo]||x.tipo, x.categoria, x.descricao, x.quem, v.toFixed(2).replace(".",",")].map(q).join(";"); }));
     const blob = new Blob(["﻿"+lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = `financas-casa-${todayStr()}.csv`;
@@ -1947,7 +2183,10 @@ input::placeholder{color:var(--faint)}
   function applyConfig(d){
     pct = Number(d.percentual); goal = Number(d.meta)||goal;
     limites = (d.limites && typeof d.limites==="object") ? d.limites : {};
-    cfgCats = (d.categorias && (d.categorias.saida||d.categorias.entrada)) ? d.categorias : null;
+    cfgCats = (d.categorias && typeof d.categorias==="object" && Object.keys(d.categorias).length) ? d.categorias : null;
+    empresa = (d.empresa && typeof d.empresa==="object") ? {ativa: !!d.empresa.ativa, nome: d.empresa.nome||""} : {ativa:false, nome:""};
+    if(!empOn()) wallet = "pessoal";
+    $("empSwitch").checked = empOn(); $("empMore").hidden = !empOn(); if(document.activeElement!==$("empNome")) $("empNome").value = empresa.nome||"";
     desafio = (d.desafio && d.desafio.mes && d.desafio.categoria) ? d.desafio : null;
   }
   function normRow(x){ return { ...x, valor: Number(x.valor)||0, data: String(x.data||""), criado: Date.parse(x.criado_em)||0 }; }
@@ -1965,7 +2204,7 @@ input::placeholder{color:var(--faint)}
       db.from("fin_fixas").select("*").order("dia")
     ]);
     if(l.error){ setStatus("Não consegui buscar os lançamentos. Confira a internet e abra de novo."); return; }
-    all = l.data.map(normRow);
+    rawAll = l.data.map(normRow);
     if(c.data) applyConfig(c.data);
     goals = (g && !g.error && g.data) ? g.data : [];
     fixas = (fx && !fx.error && fx.data) ? fx.data : [];
@@ -2000,6 +2239,7 @@ input::placeholder{color:var(--faint)}
     const {data, error} = await db.from("fin_contas").select("usuario,nome1,nome2,admin,tipo").maybeSingle();
     if(error || !data) return null;
     conta = data; applyConta();
+    try{ const sw = localStorage.getItem("fin-wallet-"+conta.usuario); if(["pessoal","empresa","total"].includes(sw)) wallet = sw; }catch(_){}
     if(conta.admin) loadAdmin();
     return conta;
   }
@@ -2099,8 +2339,8 @@ input::placeholder{color:var(--faint)}
     if(channel) return;
     channel = db.channel("financas")
       .on("postgres_changes",{event:"*",schema:"public",table:"fin_lancamentos",filter:"conta_id=eq."+uid}, p=>{
-        if(p.eventType==="DELETE") all = all.filter(x=>x.id!==p.old.id);
-        else { const r = normRow(p.new); all = all.filter(x=>x.id!==r.id).concat(r); }
+        if(p.eventType==="DELETE") rawAll = rawAll.filter(x=>x.id!==p.old.id);
+        else { const r = normRow(p.new); rawAll = rawAll.filter(x=>x.id!==r.id).concat(r); }
         render();
       })
       .on("postgres_changes",{event:"UPDATE",schema:"public",table:"fin_config",filter:"conta_id=eq."+uid}, p=>{ applyConfig(p.new); render(); })
@@ -2131,7 +2371,7 @@ input::placeholder{color:var(--faint)}
   }
   function showLogin(){
     if(channel){ db.removeChannel(channel); channel=null; }
-    all = []; goals = []; me = null; conta = null; uid = null; loaded = false; document.body.classList.remove("solo"); $("adminCard").hidden = true; $("admList").innerHTML = ""; document.body.classList.add("loading");
+    rawAll = []; all = []; goals = []; me = null; empresa = {ativa:false, nome:""}; wallet = "pessoal"; conta = null; uid = null; loaded = false; document.body.classList.remove("solo"); $("adminCard").hidden = true; $("admList").innerHTML = ""; document.body.classList.add("loading");
     $("appView").hidden = true; $("loginView").hidden = false;
     hideSplash();
   }
