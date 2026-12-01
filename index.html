@@ -1352,7 +1352,8 @@ input::placeholder{color:var(--faint)}
     const w = effW(), y = anoView, hoje = new Date(), curK = monthKey(hoje);
     const isEmp = w==="empresa";
     $("yLabel").textContent = y;
-    $("nextY").disabled = y >= hoje.getFullYear()+1;
+    $("prevY").disabled = y <= 2000;
+    $("nextY").disabled = y >= hoje.getFullYear()+50;
     const ds = anoDados(y, w);
     const usados = ds.filter(d=>d.n>0);
     const fechados = usados.filter(d=>d.k < curK);   // mês atual ainda está em andamento
