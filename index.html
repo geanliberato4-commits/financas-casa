@@ -224,6 +224,15 @@ body.solo .only-casal{display:none!important}
 .chal .bar i.ok{background:var(--in)} .chal .bar i.warn{background:var(--gold)} .chal .bar i.bad{background:var(--out)}
 .chal-prev{font-size:13px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .chal-form{display:flex;flex-direction:column;gap:10px}
+/* Saldo que passa de um mês para o outro */
+.carry{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
+.carry b{color:var(--ink);font-weight:600}
+.carry .link{color:var(--gold);padding:0}
+.aj-form{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line-gold)}
+.aj-form label{color:var(--ink);font-size:13px}
+.aj-row{display:flex;gap:8px}
+.aj-row input{flex:1;min-width:0;font-size:16px;padding:9px 11px}
+.aj-form small{color:var(--muted);font-size:11.5px}
 /* Carteiras */
 .wallets{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#081633;border:1px solid var(--line);border-radius:14px;padding:4px}
 .wallets button{border:0;background:none;border-radius:10px;padding:9px 4px;font-weight:600;font-size:13.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
@@ -450,6 +459,12 @@ input::placeholder{color:var(--faint)}
           <span class="tag-biz" id="bizTag" hidden></span>
           <div class="lbl" id="heroLbl">Saldo do mês</div>
           <div class="saldo num sk" id="saldo">R$ 0,00</div>
+          <div class="carry num" id="carry" hidden></div>
+          <form class="aj-form" id="ajForm" hidden novalidate>
+            <label for="ajValor" id="ajLbl">Quanto tem na conta hoje?</label>
+            <div class="aj-row"><input id="ajValor" inputmode="decimal" placeholder="0,00" autocomplete="off"><button type="submit" class="chip-btn">Salvar</button><button type="button" class="chip-btn" id="ajCancel">Cancelar</button></div>
+            <small>O app lança a diferença como "Ajuste de saldo". Ela não conta como ganho nem como gasto do mês.</small>
+          </form>
         </div>
         <div class="flows">
           <div class="flow"><div class="lbl"><span class="dot" style="background:var(--in)"></span><span id="entLbl">Entradas</span></div><b class="num sk" id="entM">R$ 0,00</b><small class="num" id="entCmp"></small></div>
@@ -743,7 +758,8 @@ input::placeholder{color:var(--faint)}
         <details>
           <summary><span class="ico"><span class="ico" data-icon="smile"></span></span><span class="t">Entendendo a tela Início</span></summary>
           <div class="body"><ul>
-   <li><b>Saldo do mês</b>: o que entrou menos o que saiu e o que foi guardado.</li>
+   <li><b>Saldo em conta hoje</b>: o que sobrou dos meses anteriores mais o que entrou, menos o que saiu e o que foi guardado. O saldo <b>passa de um mês para o outro</b>, como numa conta de banco.</li>
+   <li><b>Ajustar saldo</b>: se o valor do app estiver diferente do banco, toque em "Ajustar saldo" e digite quanto tem na conta. O app lança a diferença sem contar como ganho ou gasto.</li>
    <li><b>Setas ↑ ↓</b>: comparam com o mês passado. Em gastos, seta para baixo é bom sinal.</li>
    <li><b>Últimos 6 meses</b>: barras verdes são entradas, vermelhas são saídas e douradas são o que foi guardado.</li>
    <li><b>Onde o dinheiro está indo</b>: os gastos por categoria, do maior para o menor.</li>
@@ -999,7 +1015,7 @@ input::placeholder{color:var(--faint)}
     saida: ["Fornecedores","Aluguel do espaço","Impostos","Funcionários","Marketing","Sistemas","Contador","Equipamentos","Transporte","Outros"],
     entrada: ["Serviços","Vendas","Outros"]
   };
-  const CAT_ICON = { "retirada da empresa":"swap", retirada:"swap", fornecedores:"truck", "aluguel do espaco":"house", impostos:"receipt", funcionarios:"kids",
+  const CAT_ICON = { "ajuste de saldo":"wallet", "retirada da empresa":"swap", retirada:"swap", fornecedores:"truck", "aluguel do espaco":"house", impostos:"receipt", funcionarios:"kids",
     marketing:"megaphone", sistemas:"laptop", contador:"book", equipamentos:"bag", servicos:"briefcase", mercado:"cart", alimentacao:"food", moradia:"house", contas:"bolt", transporte:"car", saude:"heart", lazer:"smile",
     educacao:"book", compras:"bag", filhos:"kids", pet:"paw", outros:"dots", salario:"wallet", "renda extra":"pluscircle",
     vendas:"tag", freela:"laptop", reserva:"piggy", igreja:"church", dizimo:"church", presentes:"gift" };
@@ -1064,7 +1080,15 @@ input::placeholder{color:var(--faint)}
     else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,"");
     return Math.round(Number(s)*100)/100;
   }
-  const sumOf = (arr,t) => arr.filter(x=>x.tipo===t).reduce((a,x)=>a+x.valor,0);
+  const AJ = "Ajuste de saldo";
+  const isAj = x => x.categoria === AJ;
+  // Somas do mês: o ajuste de saldo não conta como ganho nem como gasto
+  const sumOf = (arr,t) => arr.filter(x=>x.tipo===t && !isAj(x)).reduce((a,x)=>a+x.valor,0);
+  // Efeito de cada lançamento no saldo da conta
+  const efeito = x => x.tipo==="entrada" ? x.valor : (x.tipo==="saida"||x.tipo==="reserva"||x.tipo==="retirada") ? -x.valor : 0;
+  // Saldo acumulado até uma data (inclusive), na carteira que está em "all"
+  const saldoAte = (dia, rows=all) => rows.filter(x=>x.data && x.data<=dia).reduce((a,x)=>a+efeito(x),0);
+  const fimDoMes = d => ymd(new Date(d.getFullYear(), d.getMonth()+1, 0));
   const inMonth = k => all.filter(x=>x.data.startsWith(k));
 
   // Média dos últimos 3 meses JÁ FECHADOS com ganhos; sem nenhum, usa o mês atual como estimativa
@@ -1151,7 +1175,24 @@ input::placeholder{color:var(--faint)}
     const ent = sumOf(mes,"entrada"), sai = sumOf(mes,"saida"), resMes = sumOf(mes,"reserva");
     $("entM").textContent = money(ent);
     $("saiM").textContent = money(sai);
-    $("saldo").textContent = money(ent - sai - resMes);
+    // Saldo que passa de um mês para o outro
+    const hojeS = todayStr(), curK = monthKey(new Date());
+    const prevD = new Date(view.getFullYear(), view.getMonth()-1, 1);
+    const anterior = saldoAte(fimDoMes(prevD)), fimMes = saldoAte(fimDoMes(view)), hojeSaldo = saldoAte(hojeS);
+    const isCurM = mk===curK, isPast = mk<curK;
+    const nomeM = monthName(view,{month:"long"}), nomePrev = monthName(prevD,{month:"short"});
+    const valor = isCurM ? hojeSaldo : fimMes;
+    $("saldo").textContent = money(valor);
+    $("saldo").style.color = valor<0 ? "var(--out)" : "";
+    if(!isEmp) $("heroLbl").textContent = isCurM ? "Saldo em conta hoje" : isPast ? `Saldo no fim de ${nomeM}` : `Saldo previsto para ${nomeM}`;
+    const sg = v => (v<0?"− ":"")+money(Math.abs(v));
+    const partes = [];
+    if(loaded && (anterior || rawAll.length)) partes.push(`<span>Veio de ${esc(nomePrev)} <b>${sg(anterior)}</b></span>`);
+    if(loaded && isCurM && Math.abs(fimMes-hojeSaldo)>0.004) partes.push(`<span>Previsto no fim do mês <b>${sg(fimMes)}</b></span>`);
+    if(loaded && !isCurM) partes.push(`<span>Resultado do mês <b>${(fimMes-anterior)>=0?"+ ":""}${sg(fimMes-anterior)}</b></span>`);
+    if(loaded && isCurM) partes.push(`<button type="button" class="link" id="ajBtn">Ajustar saldo</button>`);
+    $("carry").innerHTML = partes.join("");
+    $("carry").hidden = !loaded || isEmp || !partes.length;
     const prevName = monthName(new Date(view.getFullYear(), view.getMonth()-1, 1),{month:"short"});
     const cmpTxt = (a,b)=>{ if(!b || !a) return ""; const d=Math.round((a-b)/b*100); return d===0 ? `igual a ${prevName}` : `${d>0?"↑":"↓"} ${Math.abs(d)}% vs ${prevName}`; };
     $("entCmp").textContent = loaded ? cmpTxt(ent, sumOf(prev,"entrada")) : "";
@@ -1159,12 +1200,13 @@ input::placeholder{color:var(--faint)}
 
     if(isEmp){
       const ret = sumOf(mes,"retirada"), lucro = ent - sai;
-      $("saldo").textContent = money(lucro);
-      $("people").innerHTML = `<span>Retirado para o pessoal <b>${money(ret)}</b></span><span>Fica na empresa <b>${money(lucro-ret)}</b></span>`;
-      $("people").hidden = !loaded || (!ret && !ent && !sai);
+      $("saldo").textContent = money(lucro); $("saldo").style.color = lucro<0 ? "var(--out)" : "";
+      const caixa = isCurM ? hojeSaldo : fimMes;
+      $("people").innerHTML = `<span>Retirado para o pessoal <b>${money(ret)}</b></span><span>Fica na empresa <b>${money(lucro-ret)}</b></span><span>Em caixa ${isCurM?"hoje":"no fim do mês"} <b>${sg(caixa)}</b></span>${isCurM?'<button type="button" class="link" id="ajBtn" style="color:var(--gold)">Ajustar caixa</button>':""}`;
+      $("people").hidden = !loaded;
     } else {
       const pp = {};
-      mes.filter(x=>x.tipo==="entrada").forEach(x=>{ const q=x.quem||"Sem nome"; pp[q]=(pp[q]||0)+x.valor; });
+      mes.filter(x=>x.tipo==="entrada" && !isAj(x)).forEach(x=>{ const q=x.quem||"Sem nome"; pp[q]=(pp[q]||0)+x.valor; });
       $("people").innerHTML = Object.entries(pp).sort((a,b)=>b[1]-a[1]).map(([q,v])=>`<span>${esc(q)} <b>${money(v)}</b></span>`).join("");
       $("people").hidden = !Object.keys(pp).length || isSolo();
     }
@@ -1190,7 +1232,11 @@ input::placeholder{color:var(--faint)}
     const entrou = fat + pin, gasto = desp + pout, sobra = entrou - gasto - res;
     $("tSaldo").textContent = money(sobra);
     $("tEnt").textContent = money(entrou); $("tSai").textContent = money(gasto);
-    $("tRes").innerHTML = res ? `<span>Guardado na reserva <b>${money(res)}</b></span>` : "";
+    const hojeT = mk===monthKey(new Date()) ? todayStr() : fimDoMes(view);
+    const contaCasa = saldoAte(hojeT, derive("pessoal")), caixaEmp = saldoAte(hojeT, derive("empresa"));
+    const sgT = v => (v<0?"− ":"")+money(Math.abs(v));
+    $("tRes").innerHTML = (res ? `<span>Guardado na reserva <b>${money(res)}</b></span>` : "") +
+      `<span>Em conta ${mk===monthKey(new Date())?"hoje":"no fim do mês"}: casa <b>${sgT(contaCasa)}</b> + empresa <b>${sgT(caixaEmp)}</b> = <b>${sgT(contaCasa+caixaEmp)}</b></span>`;
     const sign = v => (v>=0?"+ ":"− ")+money(Math.abs(v));
     const col = v => v>=0 ? "var(--in)" : "var(--out)";
     $("tRows").innerHTML = `
@@ -1252,7 +1298,7 @@ input::placeholder{color:var(--faint)}
   function renderCats(mes, prev, sai){
     if(!loaded){ $("cats").innerHTML = '<div class="sk-row"></div><div class="sk-row"></div>'; $("catHint").textContent=""; return; }
     const by = {}, byPrev = {};
-    mes.filter(x=>x.tipo==="saida").forEach(x=>{ const c=x.categoria||"Outros"; by[c]=(by[c]||0)+x.valor; });
+    mes.filter(x=>x.tipo==="saida" && !isAj(x)).forEach(x=>{ const c=x.categoria||"Outros"; by[c]=(by[c]||0)+x.valor; });
     prev.filter(x=>x.tipo==="saida").forEach(x=>{ const c=x.categoria||"Outros"; byPrev[c]=(byPrev[c]||0)+x.valor; });
     Object.keys(limites).forEach(c=>{ if(limites[c]>0 && !(c in by)) by[c]=0; });
     const cats = Object.entries(by).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
@@ -1293,7 +1339,7 @@ input::placeholder{color:var(--faint)}
 
   function renderTop(mes){
     if(!loaded){ $("top5").innerHTML = '<div class="sk-row"></div><div class="sk-row"></div>'; return; }
-    const top = mes.filter(x=>x.tipo==="saida").sort((a,b)=>b.valor-a.valor).slice(0,5);
+    const top = mes.filter(x=>x.tipo==="saida" && !isAj(x)).sort((a,b)=>b.valor-a.valor).slice(0,5);
     $("top5").innerHTML = top.length ? top.map(x=>itemHTML(x)).join("") : `<p class="empty">Os 5 maiores gastos do mês aparecem aqui.</p>`;
   }
 
@@ -1414,17 +1460,20 @@ input::placeholder{color:var(--faint)}
     const it = inMonth(k);
     const ent = sumOf(it,"entrada"), sai = sumOf(it,"saida"), res = sumOf(it,"reserva");
     const guardar = Math.max(Math.round(ent*pct)/100, res);
+    const prevD = new Date(now.getFullYear(), now.getMonth()-1, 1);
+    const anterior = saldoAte(fimDoMes(prevD));
+    const aj = it.filter(isAj).reduce((a,x)=>a+efeito(x),0);
     const lastDay = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
     const dias = lastDay - now.getDate() + 1;
     $("spendDays").textContent = `${dias} ${dias===1?"dia":"dias"} até ${lastDay}/${pad(now.getMonth()+1)}`;
-    if(ent<=0){
+    if(ent<=0 && Math.abs(anterior)<0.005 && Math.abs(aj)<0.005){
       $("spendVal").className = "spend-val num"; $("spendVal").textContent = "—";
       $("spendDay").textContent = P("Lancem os ganhos deste mês para ver quanto ainda podem gastar.","Lance seus ganhos deste mês para ver quanto ainda pode gastar.");
       $("spendBar").style.width = "0%"; $("spendCalc").textContent = "";
       return;
     }
-    const disp = ent - sai - guardar;
-    const orc = Math.max(0, ent - guardar);
+    const disp = anterior + ent + aj - sai - guardar;
+    const orc = Math.max(0, anterior + ent + aj - guardar);
     $("spendVal").className = "spend-val num " + (disp>=0 ? "ok" : "bad");
     $("spendVal").textContent = disp>=0 ? money(disp) : "− " + money(-disp);
     $("spendDay").innerHTML = disp>=0
@@ -1433,7 +1482,10 @@ input::placeholder{color:var(--faint)}
     const usado = orc>0 ? Math.min(100, sai/orc*100) : 100;
     $("spendBar").style.width = usado + "%";
     $("spendBar").className = usado>=90 ? "warn" : "";
-    $("spendCalc").textContent = `Entrou ${money(ent)} − gastos ${money(sai)} − guardar ${money(guardar)} (${pct}%)`;
+    const nomePrev = monthName(prevD,{month:"short"});
+    $("spendCalc").textContent = (Math.abs(anterior)>0.004 ? `Veio de ${nomePrev} ${anterior<0?"− ":""}${money(Math.abs(anterior))} + ` : "") +
+      `entrou ${money(ent)}` + (Math.abs(aj)>0.004 ? ` ${aj<0?"−":"+"} ajuste ${money(Math.abs(aj))}` : "") +
+      ` − gastos ${money(sai)} − guardar ${money(guardar)} (${pct}%)`;
   }
 
   // ================= Desafio do mês =================
@@ -1447,7 +1499,7 @@ input::placeholder{color:var(--faint)}
     return {media: tot/ks.length, n: ks.length};
   }
   function suggestChallenge(k){
-    const cats = [...new Set(all.filter(x=>x.tipo==="saida").map(x=>x.categoria).filter(Boolean))];
+    const cats = [...new Set(all.filter(x=>x.tipo==="saida" && !isAj(x)).map(x=>x.categoria).filter(Boolean))];
     let best = null;
     cats.forEach(c=>{
       const b = baseCat(c, k);
@@ -1537,6 +1589,29 @@ input::placeholder{color:var(--faint)}
     desafio = {mes:k, categoria:c, meta:v, base: Math.round(baseCat(c,k).media*100)/100};
     $("chalForm").hidden = true; $("chalBody").hidden = false; render(); await saveConfig();
     toast(`Desafio: ${c} até ${brl.format(v)}`, async()=>{ desafio=old; render(); await saveConfig(); });
+  });
+
+  // ================= Ajustar saldo =================
+  document.addEventListener("click", e=>{
+    if(e.target.id!=="ajBtn") return;
+    const emp = effW()==="empresa";
+    $("ajLbl").textContent = emp ? `Quanto tem no caixa de ${empName()} hoje?` : P("Quanto vocês têm na conta hoje?","Quanto você tem na conta hoje?");
+    $("ajValor").value = ""; $("ajForm").hidden = false; $("ajValor").focus();
+  });
+  $("ajCancel").onclick = ()=>{ $("ajForm").hidden = true; };
+  $("ajForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    let txt = $("ajValor").value.trim(); const neg = /^-/.test(txt); txt = txt.replace(/^-/,"");
+    let v = parseValor(txt); if(isNaN(v)){ $("ajValor").focus(); return; } if(neg) v = -v;
+    const atual = saldoAte(todayStr());
+    const diff = Math.round((v - atual)*100)/100;
+    $("ajForm").hidden = true;
+    if(Math.abs(diff) < 0.005){ toast("O saldo já está igual ao do banco"); return; }
+    try{
+      await saveEntry({ tipo: diff>0 ? "entrada" : "saida", valor: Math.abs(diff), dir:1, cat: AJ, desc: AJ, data: todayStr(),
+        quem: me ? me.nome : "", parcelas:1, carteira: effW()==="empresa" ? "empresa" : "pessoal" });
+      toast(`Saldo ajustado para ${brl.format(v)}`);
+    }catch(err){ toast("Não deu para ajustar agora. Confira a internet."); }
   });
 
   // ================= Carteira Empresa =================
