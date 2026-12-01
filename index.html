@@ -1166,7 +1166,7 @@ input::placeholder{color:var(--faint)}
     const isEmp = w==="empresa";
     $("hero").classList.toggle("biz", isEmp);
     $("bizTag").hidden = !isEmp; if(isEmp) $("bizTag").innerHTML = svg("building")+esc(empName());
-    $("heroLbl").textContent = isEmp ? "Lucro da empresa no mês" : "Saldo do mês";
+    $("heroLbl").textContent = "Saldo do mês";
     $("entLbl").textContent = isEmp ? "Faturamento" : "Entradas";
     $("saiLbl").textContent = isEmp ? "Despesas" : "Saídas";
     $("lg3").textContent = isEmp ? "Retirado" : "Guardado";
@@ -1184,15 +1184,17 @@ input::placeholder{color:var(--faint)}
     const valor = isCurM ? hojeSaldo : fimMes;
     $("saldo").textContent = money(valor);
     $("saldo").style.color = valor<0 ? "var(--out)" : "";
-    if(!isEmp) $("heroLbl").textContent = isCurM ? "Saldo em conta hoje" : isPast ? `Saldo no fim de ${nomeM}` : `Saldo previsto para ${nomeM}`;
+    $("heroLbl").textContent = isEmp
+      ? (isCurM ? "Caixa da empresa hoje" : isPast ? `Caixa no fim de ${nomeM}` : `Caixa previsto para ${nomeM}`)
+      : (isCurM ? "Saldo em conta hoje" : isPast ? `Saldo no fim de ${nomeM}` : `Saldo previsto para ${nomeM}`);
     const sg = v => (v<0?"− ":"")+money(Math.abs(v));
     const partes = [];
     if(loaded && (anterior || rawAll.length)) partes.push(`<span>Veio de ${esc(nomePrev)} <b>${sg(anterior)}</b></span>`);
     if(loaded && isCurM && Math.abs(fimMes-hojeSaldo)>0.004) partes.push(`<span>Previsto no fim do mês <b>${sg(fimMes)}</b></span>`);
     if(loaded && !isCurM) partes.push(`<span>Resultado do mês <b>${(fimMes-anterior)>=0?"+ ":""}${sg(fimMes-anterior)}</b></span>`);
-    if(loaded && isCurM) partes.push(`<button type="button" class="link" id="ajBtn">Ajustar saldo</button>`);
+    if(loaded && isCurM) partes.push(`<button type="button" class="link" id="ajBtn">${isEmp?"Ajustar caixa":"Ajustar saldo"}</button>`);
     $("carry").innerHTML = partes.join("");
-    $("carry").hidden = !loaded || isEmp || !partes.length;
+    $("carry").hidden = !loaded || !partes.length;
     const prevName = monthName(new Date(view.getFullYear(), view.getMonth()-1, 1),{month:"short"});
     const cmpTxt = (a,b)=>{ if(!b || !a) return ""; const d=Math.round((a-b)/b*100); return d===0 ? `igual a ${prevName}` : `${d>0?"↑":"↓"} ${Math.abs(d)}% vs ${prevName}`; };
     $("entCmp").textContent = loaded ? cmpTxt(ent, sumOf(prev,"entrada")) : "";
@@ -1200,10 +1202,8 @@ input::placeholder{color:var(--faint)}
 
     if(isEmp){
       const ret = sumOf(mes,"retirada"), lucro = ent - sai;
-      $("saldo").textContent = money(lucro); $("saldo").style.color = lucro<0 ? "var(--out)" : "";
-      const caixa = isCurM ? hojeSaldo : fimMes;
-      $("people").innerHTML = `<span>Retirado para o pessoal <b>${money(ret)}</b></span><span>Fica na empresa <b>${money(lucro-ret)}</b></span><span>Em caixa ${isCurM?"hoje":"no fim do mês"} <b>${sg(caixa)}</b></span>${isCurM?'<button type="button" class="link" id="ajBtn" style="color:var(--gold)">Ajustar caixa</button>':""}`;
-      $("people").hidden = !loaded;
+      $("people").innerHTML = `<span>Lucro do mês <b style="color:${lucro<0?"var(--out)":"var(--in)"}">${lucro<0?"− ":""}${money(Math.abs(lucro))}</b></span><span>Retirado para o pessoal <b>${money(ret)}</b></span>`;
+      $("people").hidden = !loaded || (!ret && !ent && !sai);
     } else {
       const pp = {};
       mes.filter(x=>x.tipo==="entrada" && !isAj(x)).forEach(x=>{ const q=x.quem||"Sem nome"; pp[q]=(pp[q]||0)+x.valor; });
