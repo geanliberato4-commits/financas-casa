@@ -475,7 +475,7 @@ input::placeholder{color:var(--faint)}
 
       <div id="totalView" class="tab" style="gap:16px">
         <div class="hero">
-          <div><div class="lbl">Sobra total do mês</div><div class="saldo num" id="tSaldo">R$ 0,00</div></div>
+          <div><div class="lbl" id="tLbl">Saldo total hoje</div><div class="saldo num" id="tSaldo">R$ 0,00</div><div class="carry num" id="tCarry"></div></div>
           <div class="flows">
             <div class="flow"><div class="lbl"><span class="dot" style="background:var(--in)"></span>Entrou de verdade</div><b class="num" id="tEnt">R$ 0,00</b><small>faturamento + ganhos de casa</small></div>
             <div class="flow"><div class="lbl"><span class="dot" style="background:var(--out)"></span>Gasto de verdade</div><b class="num" id="tSai">R$ 0,00</b><small>empresa + casa</small></div>
@@ -483,7 +483,7 @@ input::placeholder{color:var(--faint)}
           <div class="people num" id="tRes"></div>
         </div>
         <div class="card">
-          <div class="card-head"><h2>Resultado de cada carteira</h2></div>
+          <div class="card-head"><h2>Resultado do mês por carteira</h2></div>
           <div id="tRows"></div>
         </div>
         <div class="card">
@@ -1230,13 +1230,26 @@ input::placeholder{color:var(--faint)}
     const pin = sumOf(P,"entrada"), pout = sumOf(P,"saida"), res = sumOf(P,"reserva");
     const lucro = fat - desp, fica = lucro - ret, psobra = pin + ret - pout - res;
     const entrou = fat + pin, gasto = desp + pout, sobra = entrou - gasto - res;
-    $("tSaldo").textContent = money(sobra);
+    // Saldo total que passa de um mês para o outro (casa + empresa; a retirada se anula entre as duas)
+    const curKT = monthKey(new Date()), isCurT = mk===curKT, isPastT = mk<curKT;
+    const prevDT = new Date(view.getFullYear(), view.getMonth()-1, 1);
+    const totAte = dia => saldoAte(dia, derive("pessoal")) + saldoAte(dia, derive("empresa"));
+    const antT = totAte(fimDoMes(prevDT)), fimT = totAte(fimDoMes(view)), hojeTT = totAte(todayStr());
+    const valT = isCurT ? hojeTT : fimT;
+    const nomeMT = monthName(view,{month:"long"}), nomePrevT = monthName(prevDT,{month:"short"});
+    const sgx = v => (v<0?"− ":"")+money(Math.abs(v));
+    $("tLbl").textContent = isCurT ? "Saldo total hoje" : isPastT ? `Saldo total no fim de ${nomeMT}` : `Saldo total previsto para ${nomeMT}`;
+    $("tSaldo").textContent = money(valT); $("tSaldo").style.color = valT<0 ? "var(--out)" : "";
+    const pt = [`<span>Veio de ${esc(nomePrevT)} <b>${sgx(antT)}</b></span>`];
+    if(isCurT && Math.abs(fimT-hojeTT)>0.004) pt.push(`<span>Previsto no fim do mês <b>${sgx(fimT)}</b></span>`);
+    pt.push(`<span>Sobra do mês <b>${sobra>=0?"+ ":""}${sgx(sobra)}</b></span>`);
+    $("tCarry").innerHTML = pt.join("");
     $("tEnt").textContent = money(entrou); $("tSai").textContent = money(gasto);
     const hojeT = mk===monthKey(new Date()) ? todayStr() : fimDoMes(view);
     const contaCasa = saldoAte(hojeT, derive("pessoal")), caixaEmp = saldoAte(hojeT, derive("empresa"));
     const sgT = v => (v<0?"− ":"")+money(Math.abs(v));
     $("tRes").innerHTML = (res ? `<span>Guardado na reserva <b>${money(res)}</b></span>` : "") +
-      `<span>Em conta ${mk===monthKey(new Date())?"hoje":"no fim do mês"}: casa <b>${sgT(contaCasa)}</b> + empresa <b>${sgT(caixaEmp)}</b> = <b>${sgT(contaCasa+caixaEmp)}</b></span>`;
+      `<span>Casa <b>${sgT(contaCasa)}</b></span><span>${esc(empName())} <b>${sgT(caixaEmp)}</b></span>`;
     const sign = v => (v>=0?"+ ":"− ")+money(Math.abs(v));
     const col = v => v>=0 ? "var(--in)" : "var(--out)";
     $("tRows").innerHTML = `
