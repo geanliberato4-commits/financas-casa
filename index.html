@@ -224,6 +224,48 @@ body.solo .only-casal{display:none!important}
 .chal .bar i.ok{background:var(--in)} .chal .bar i.warn{background:var(--gold)} .chal .bar i.bad{background:var(--out)}
 .chal-prev{font-size:13px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .chal-form{display:flex;flex-direction:column;gap:10px}
+/* Aba Ano */
+.year-nav{display:flex;align-items:center;justify-content:center;gap:18px}
+.year-nav b{font-family:var(--display);font-size:22px;min-width:70px;text-align:center}
+.year-nav button{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:50%;font-size:20px;color:var(--muted)}
+.ychart svg{width:100%;height:auto;display:block}
+.ychart .ybar{cursor:pointer}
+.ychart .zero{stroke:var(--muted);stroke-width:1;opacity:.6}
+.ychart .grid{stroke:var(--line);stroke-width:1}
+.ychart .axis{fill:var(--muted);font-size:10px;font-family:var(--body)}
+.ychart .mon{fill:var(--muted);font-size:10.5px;font-family:var(--body)}
+.ychart .mon.cur{fill:var(--ink);font-weight:700}
+.ychart .pos{fill:var(--in)} .ychart .neg{fill:var(--out)} .ychart .none{fill:var(--line)}
+.ym{display:grid;grid-template-columns:1fr auto 18px;gap:10px;align-items:center;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+#yList .ym:first-child{border-top:0;padding-top:2px}
+.ym .t{min-width:0}
+.ym .t b{display:flex;align-items:center;gap:8px;font-weight:600}
+.ym .t small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ym .v{font-family:var(--display);font-weight:700;font-size:15px;text-align:right;white-space:nowrap}
+.ym .chev{color:var(--muted);font-size:18px}
+.ym.empty{opacity:.45}
+.badge-neg{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--out);background:var(--out-soft);border-radius:999px;padding:2px 7px}
+.badge-best{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--in);background:var(--in-soft);border-radius:999px;padding:2px 7px}
+.rend-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rend-grid div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.rend-grid small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.rend-grid b{display:block;font-family:var(--display);font-size:18px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rend-note{margin:10px 0 0;font-size:14px;color:#D3DCEE}
+.mes-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mes-sum div:last-child{grid-column:1/-1}
+.mes-sum div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.mes-sum small{display:block;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.mes-sum b{display:block;font-family:var(--display);font-size:16px;white-space:nowrap}
+.why{display:flex;flex-direction:column;gap:2px}
+.why-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.why-row:first-child{border-top:0}
+.why-row .ci{width:34px;height:34px;border-radius:10px;background:var(--out-soft);color:var(--out);display:grid;place-items:center}
+.why-row .ci svg.i{width:18px;height:18px}
+.why-row small{display:block;font-size:12px;color:var(--muted)}
+.why-row small.up{color:var(--out);font-weight:600}
+.why-row .v{font-weight:700;white-space:nowrap;text-align:right}
+.tip{font-size:14px;padding:12px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--line-gold);color:var(--ink)}
+.tip b{color:var(--gold)}
 /* Saldo que passa de um mês para o outro */
 .carry{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
 .carry b{color:var(--ink);font-weight:600}
@@ -310,8 +352,8 @@ body.solo .only-casal{display:none!important}
 /* ---------- Barra de abas + botão + ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(5,14,34,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-top:1px solid var(--line);padding:6px max(8px, env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px, env(safe-area-inset-left,0px))}
-.tabbar-in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:10.5px;min-width:0;font-weight:500;color:var(--muted)}
+.tabbar-in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:10px;min-width:0;white-space:nowrap;letter-spacing:-.01em;font-weight:500;color:var(--muted)}
 .tabbar button[aria-current="page"]{color:var(--ink);font-weight:600}
 .tabbar button[aria-current="page"] svg.i{color:var(--gold)}
 .tabbar button[aria-current="page"]::after{content:"";width:18px;height:2px;border-radius:2px;background:var(--gold);margin-top:2px}
@@ -611,6 +653,43 @@ input::placeholder{color:var(--faint)}
       </div>
     </section>
 
+    <!-- ===== ANO ===== -->
+    <section class="tab" data-tab="ano" aria-label="Seu ano" hidden>
+      <div class="year-nav">
+        <button type="button" id="prevY" aria-label="Ano anterior">‹</button>
+        <b class="num" id="yLabel">2026</b>
+        <button type="button" id="nextY" aria-label="Próximo ano">›</button>
+      </div>
+
+      <div class="hero" id="yHero">
+        <div>
+          <div class="lbl" id="yLbl">Sobrou em 2026</div>
+          <div class="saldo num" id="ySobra">R$ 0,00</div>
+          <div class="carry num" id="yCarry"></div>
+        </div>
+        <div class="flows">
+          <div class="flow"><div class="lbl"><span class="dot" style="background:var(--in)"></span><span id="yEntLbl">Entrou</span></div><b class="num" id="yEnt">R$ 0,00</b><small class="num" id="yEntSub"></small></div>
+          <div class="flow"><div class="lbl"><span class="dot" style="background:var(--out)"></span><span id="ySaiLbl">Saiu</span></div><b class="num" id="ySai">R$ 0,00</b><small class="num" id="ySaiSub"></small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 id="yChartTitle">Quanto sobrou em cada mês</h2><span class="hint">toque num mês</span></div>
+        <div class="chart" id="yChart"></div>
+        <div class="legend"><span><i style="background:var(--in)"></i>Positivo</span><span><i style="background:var(--out)"></i>Negativo</span><span><i style="background:var(--line)"></i>Sem lançamentos</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Mês a mês</h2><span class="hint" id="yCount"></span></div>
+        <div id="yList"></div>
+      </div>
+
+      <div class="card" id="yRend">
+        <div class="card-head"><h2 id="yRendTitle">Seu rendimento no ano</h2></div>
+        <div id="yRendBody"></div>
+      </div>
+    </section>
+
     <!-- ===== AJUSTES ===== -->
     <section class="tab" data-tab="ajustes" aria-label="Ajustes" hidden>
       <div class="card">
@@ -767,6 +846,13 @@ input::placeholder{color:var(--faint)}
  <p>Use as setas <b>‹ ›</b> no topo para ver outros meses.</p></div>
         </details>
         <details>
+          <summary><span class="ico"><span class="ico" data-icon="chart"></span></span><span class="t">Seu ano (gráfico e rendimento)</span></summary>
+          <div class="body"><p>Na aba <b>Ano</b> você vê quanto sobrou em cada mês do ano, num gráfico: barra <b>verde</b> é mês positivo, <b>vermelha</b> é mês negativo.</p>
+ <p>Toque num mês, no gráfico ou na lista, para ver <b>o que mais pesou</b>: as categorias que ficaram acima da sua média e os maiores gastos. Assim dá para escolher onde segurar no próximo mês.</p>
+ <p>Embaixo fica o <b>rendimento do ano</b>: quanto sobrou, quanto foi guardado, a média por mês, o melhor e o pior mês e a comparação com o ano anterior.</p>
+ <p>Com a carteira Empresa ligada, o seletor no topo mostra o ano do pessoal, da empresa ou dos dois juntos.</p></div>
+        </details>
+        <details>
           <summary><span class="ico"><span class="ico" data-icon="piggy"></span></span><span class="t">Reserva e porcentagem segura</span></summary>
           <div class="body"><p>Na aba <b>Reserva</b> você define a <b>meta da reserva</b>, por exemplo R$ 15.000.</p>
  <p>A <b>porcentagem segura</b> é calculada assim: o app pega a média do que entrou e do que saiu nos últimos meses fechados, vê quanto sobra e sugere guardar 80% dessa sobra. Os outros 20% ficam de folga para imprevistos.</p>
@@ -819,7 +905,8 @@ input::placeholder{color:var(--faint)}
   <nav class="tabbar" aria-label="Abas">
     <div class="tabbar-in">
       <button data-go="inicio" aria-current="page"><span data-icon="home"></span>Início</button>
-      <button data-go="lancamentos"><span data-icon="list"></span>Lançamentos</button>
+      <button data-go="lancamentos"><span data-icon="list"></span>Extrato</button>
+      <button data-go="ano"><span data-icon="chart"></span>Ano</button>
       <button data-go="reserva"><span data-icon="piggy"></span>Reserva</button>
       <button data-go="ajustes"><span data-icon="gear"></span>Ajustes</button>
       <button data-go="ajuda"><span data-icon="help"></span>Ajuda</button>
@@ -945,6 +1032,18 @@ input::placeholder{color:var(--faint)}
   </div>
 </div>
 
+<!-- ============ Folha: detalhe do mês ============ -->
+<div class="scrim" id="mesScrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mesTitle">
+    <div class="card-head"><h1 id="mesTitle">Novembro</h1><span class="hint num" id="mesHint"></span></div>
+    <div id="mesBody"></div>
+    <div class="actions">
+      <button type="button" class="btn sec" id="mesClose">Fechar</button>
+      <button type="button" class="btn pri" id="mesGo">Ver lançamentos</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ Folha: meta ============ -->
 <div class="scrim" id="goalScrim" hidden>
   <form class="sheet" id="goalSheet" role="dialog" aria-modal="true" aria-labelledby="gTitle" novalidate>
@@ -986,6 +1085,7 @@ input::placeholder{color:var(--faint)}
     receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
     megaphone:'<path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
     briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+    chart:'<path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6M21 16V5"/>',
     help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17h.01"/>',
     gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     plus:'<path d="M12 5v14M5 12h14"/>',
@@ -1106,15 +1206,15 @@ input::placeholder{color:var(--faint)}
   }
 
   // ================= Abas =================
-  const TITLES = {inicio:"Início", lancamentos:"Lançamentos", reserva:"Reserva", ajustes:"Ajustes", ajuda:"Como usar"};
+  const TITLES = {inicio:"Início", lancamentos:"Lançamentos", ano:"Seu ano", reserva:"Reserva", ajustes:"Ajustes", ajuda:"Como usar"};
   function go(t, push=true){
     if(!TITLES[t]) t = "inicio";
     curTab = t;
     document.querySelectorAll("[data-tab]").forEach(s=>s.hidden = s.dataset.tab!==t);
     document.querySelectorAll("[data-go]").forEach(b=>{ if(b.dataset.go===t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
     $("tabTitle").textContent = TITLES[t];
-    $("monthBox").hidden = t==="ajustes" || t==="ajuda";
-    $("fab").hidden = t==="ajustes" || t==="ajuda" || !me;
+    $("monthBox").hidden = t==="ajustes" || t==="ajuda" || t==="ano";
+    $("fab").hidden = t==="ajustes" || t==="ajuda" || t==="ano" || !me;
     if(push && location.hash !== "#"+t) history.replaceState(null,"","#"+t);
     window.scrollTo(0,0);
     render();
@@ -1158,7 +1258,7 @@ input::placeholder{color:var(--faint)}
     const mk = monthKey(view);
     $("mLabel").textContent = cap(monthName(view,{month:"short"}))+" "+String(view.getFullYear()).slice(2);
     // seletor de carteira
-    $("walletBar").hidden = !empOn() || !["inicio","lancamentos"].includes(curTab);
+    $("walletBar").hidden = !empOn() || !["inicio","lancamentos","ano"].includes(curTab);
     document.querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.w===w)));
     ["wEmpName","swEmpName","fxEmpName"].forEach(id=>$(id).textContent = empName());
     const tabIni = document.querySelector('[data-tab="inicio"]');
@@ -1221,7 +1321,180 @@ input::placeholder{color:var(--faint)}
     renderGoals();
     renderSpend();
     renderChallenge();
+    if(curTab==="ano") renderAno();
   }
+
+  // ================= Aba Ano =================
+  let anoView = new Date().getFullYear();
+  const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const MESES_L = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  // Números de um mês na carteira escolhida (o ajuste de saldo não entra)
+  function mesDados(k, w){
+    const rows = (w==="total") ? rawAll : derive(w);
+    const it = rows.filter(x=>x.data.startsWith(k) && !isAj(x));
+    let ent, sai, res = 0, ret = 0, saidas;
+    if(w==="total"){
+      const E = it.filter(x=>x.carteira==="empresa"), Pp = it.filter(x=>(x.carteira||"pessoal")==="pessoal");
+      ent = sumOf(E,"entrada") + sumOf(Pp,"entrada"); sai = sumOf(E,"saida") + sumOf(Pp,"saida");
+      res = sumOf(Pp,"reserva"); ret = sumOf(E,"retirada");
+      saidas = it.filter(x=>x.tipo==="saida").map(x=>({...x, categoria: x.carteira==="empresa" ? `${x.categoria} (${empName()})` : x.categoria}));
+    } else {
+      ent = sumOf(it,"entrada"); sai = sumOf(it,"saida"); res = sumOf(it,"reserva"); ret = sumOf(it,"retirada");
+      saidas = it.filter(x=>x.tipo==="saida");
+    }
+    const cats = {}; saidas.forEach(x=>{ const c=x.categoria||"Outros"; cats[c]=(cats[c]||0)+x.valor; });
+    return { k, ent, sai, res, ret, sobra: ent - sai, cats, saidas, n: it.length };
+  }
+  function anoDados(y, w){ return Array.from({length:12},(_,i)=>mesDados(`${y}-${pad(i+1)}`, w)); }
+  const nomeW = w => w==="empresa" ? empName() : w==="total" ? "casa + empresa" : (isSolo() ? "você" : "casa");
+
+  function renderAno(){
+    const w = effW(), y = anoView, hoje = new Date(), curK = monthKey(hoje);
+    const isEmp = w==="empresa";
+    $("yLabel").textContent = y;
+    $("nextY").disabled = y >= hoje.getFullYear()+1;
+    const ds = anoDados(y, w);
+    const usados = ds.filter(d=>d.n>0);
+    const fechados = usados.filter(d=>d.k < curK);   // mês atual ainda está em andamento
+    const ent = ds.reduce((a,d)=>a+d.ent,0), sai = ds.reduce((a,d)=>a+d.sai,0), res = ds.reduce((a,d)=>a+d.res,0);
+    const sobra = ent - sai;
+    const sg = v => (v<0?"− ":"")+money(Math.abs(v));
+    $("yLbl").textContent = isEmp ? `Lucro de ${empName()} em ${y}` : `Sobrou em ${y}`;
+    $("ySobra").textContent = sg(sobra); $("ySobra").style.color = sobra<0 ? "var(--out)" : "";
+    $("yEntLbl").textContent = isEmp ? "Faturou" : "Entrou";
+    $("ySaiLbl").textContent = isEmp ? "Despesas" : "Saiu";
+    $("yEnt").textContent = money(ent); $("ySai").textContent = money(sai);
+    $("yEntSub").textContent = usados.length ? `média ${money(ent/usados.length)}/mês` : "";
+    $("ySaiSub").textContent = usados.length ? `média ${money(sai/usados.length)}/mês` : "";
+    // saldo acumulado no fim do ano (ou hoje)
+    const fimAno = `${y}-12-31`, ate = y===hoje.getFullYear() ? todayStr() : fimAno;
+    const saldoW = dia => w==="total" ? saldoAte(dia, derive("pessoal")) + saldoAte(dia, derive("empresa")) : saldoAte(dia, derive(w));
+    const ini = saldoW(`${y-1}-12-31`), fim = saldoW(ate);
+    const neg = fechados.filter(d=>d.sobra<0).length;
+    const yc = [];
+    yc.push(`<span>Começou o ano com <b>${sg(ini)}</b></span>`);
+    yc.push(`<span>${y===hoje.getFullYear()?"Em conta hoje":"Terminou com"} <b>${sg(fim)}</b></span>`);
+    if(usados.length) yc.push(`<span>${usados.length} ${usados.length===1?"mês":"meses"} com lançamentos${neg?` · <b style="color:var(--out)">${neg} negativo${neg>1?"s":""}</b>`:""}</span>`);
+    $("yCarry").innerHTML = yc.join("");
+    $("yChartTitle").textContent = isEmp ? "Lucro de cada mês" : "Quanto sobrou em cada mês";
+
+    // gráfico de 12 barras (positivo para cima, negativo para baixo)
+    const vals = ds.map(d=>d.sobra);
+    const mx = Math.max(0, ...vals), mn = Math.min(0, ...vals);
+    if(!usados.length){ $("yChart").innerHTML = `<p class="empty">Ainda não há lançamentos em ${y}.</p>`; }
+    else {
+      const W=340, H=200, L=44, R=4, T=12, B=24;
+      const span = (mx - mn) || 1;
+      const pw = Math.pow(10, Math.floor(Math.log10(span)));
+      const step = [1,2,2.5,5,10].map(f=>f*pw).find(st=>span/st<=4) || pw*10;
+      const top = Math.ceil(mx/step)*step, bot = Math.floor(mn/step)*step;
+      const yy = v => T + (H-T-B) * (top - v) / ((top - bot) || 1);
+      let g = "";
+      for(let v=bot; v<=top+1e-6; v+=step){
+        g += `<line class="${Math.abs(v)<1e-6?"zero":"grid"}" x1="${L}" x2="${W-R}" y1="${yy(v).toFixed(1)}" y2="${yy(v).toFixed(1)}"/><text class="axis" x="${L-6}" y="${(yy(v)+3).toFixed(1)}" text-anchor="end">${shortBRL(v)}</text>`;
+      }
+      const cw = (W-L-R)/12, bw = Math.min(16, cw-6);
+      ds.forEach((d,i)=>{
+        const cx = L + cw*i + cw/2;
+        if(d.n){
+          const y0 = yy(0), y1 = yy(d.sobra), hh = Math.max(2, Math.abs(y1-y0));
+          const yTop = d.sobra>=0 ? y0-hh : y0;
+          g += `<rect class="ybar ${d.sobra>=0?"pos":"neg"}" data-mes="${d.k}" x="${(cx-bw/2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}" rx="3"><title>${hideVals?"":brl.format(d.sobra)}</title></rect>`;
+        } else {
+          g += `<rect class="none" x="${(cx-bw/2).toFixed(1)}" y="${(yy(0)-1.5).toFixed(1)}" width="${bw.toFixed(1)}" height="3" rx="1.5"/>`;
+        }
+        g += `<rect class="ybar" data-mes="${d.k}" x="${(cx-cw/2).toFixed(1)}" y="${T}" width="${cw.toFixed(1)}" height="${H-T}" fill="transparent"/>`;
+        g += `<text class="mon${d.k===curK?" cur":""}" x="${cx.toFixed(1)}" y="${H-6}" text-anchor="middle">${MESES[i]}</text>`;
+      });
+      $("yChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Resultado de cada mês de ${y}">${g}</svg>`;
+    }
+    $("yChart").classList.add("ychart");
+
+    // lista mês a mês
+    const base = fechados.length ? fechados : usados;
+    const best = base.length ? base.reduce((a,d)=>d.sobra>a.sobra?d:a) : null;
+    $("yCount").textContent = usados.length ? `${usados.length} de 12` : "";
+    $("yList").innerHTML = ds.slice().reverse().map(d=>{
+      const i = Number(d.k.slice(5))-1;
+      const futuro = d.k > curK;
+      if(!d.n) return `<div class="ym empty"><div class="t"><b>${cap(MESES_L[i])}</b><small>${futuro?"ainda não chegou":"sem lançamentos"}</small></div><div class="v"></div><span></span></div>`;
+      const tag = d.k===curK ? `<span class="badge-best" style="color:var(--gold);background:var(--gold-soft)">em andamento</span>`
+        : d.sobra<0 ? `<span class="badge-neg">negativo</span>` : (best && d.k===best.k && base.length>1 ? `<span class="badge-best">melhor mês</span>` : "");
+      return `<button type="button" class="ym" data-mes="${d.k}"><div class="t"><b>${cap(MESES_L[i])} ${tag}</b>
+        <small class="num">${isEmp?"faturou":"entrou"} ${money(d.ent)} · ${isEmp?"despesas":"saiu"} ${money(d.sai)}${d.res>0&&!isEmp?` · guardou ${money(d.res)}`:""}</small></div>
+        <div class="v num" style="color:${d.sobra<0?"var(--out)":"var(--in)"}">${d.sobra>=0?"+ ":"− "}${money(Math.abs(d.sobra))}</div><span class="chev">›</span></button>`;
+    }).join("");
+
+    // rendimento anual
+    $("yRendTitle").textContent = y < hoje.getFullYear() ? `Seu rendimento em ${y}` : `Seu rendimento em ${y} até agora`;
+    if(!usados.length){ $("yRendBody").innerHTML = `<p class="empty">O resumo do ano aparece quando houver lançamentos.</p>`; return; }
+    const taxa = ent>0 ? Math.round(sobra/ent*100) : 0;
+    const media = sobra/usados.length;
+    const pior = base.reduce((a,d)=>d.sobra<a.sobra?d:a);
+    const nomeMes = d => cap(MESES_L[Number(d.k.slice(5))-1]);
+    const prevY = anoDados(y-1, w).filter(d=>d.n>0);
+    const sobraPrev = prevY.reduce((a,d)=>a+d.sobra,0);
+    let cmp = "";
+    if(prevY.length){ const dif = sobra - sobraPrev; cmp = `Comparado com ${y-1}, ${isEmp?"o lucro":"a sobra"} ${dif>=0?"aumentou":"diminuiu"} <b>${money(Math.abs(dif))}</b>.`; }
+    $("yRendBody").innerHTML = `<div class="rend-grid num">
+        <div><small>${isEmp?"Lucro do ano":"Sobrou no ano"}</small><b style="color:${sobra<0?"var(--out)":"var(--in)"}">${sg(sobra)}</b></div>
+        <div><small>${isEmp?"Margem":"Do que entrou, sobrou"}</small><b>${taxa}%</b></div>
+        <div><small>Média por mês</small><b>${sg(media)}</b></div>
+        ${isEmp ? `<div><small>Retirado para casa</small><b>${money(ds.reduce((a,d)=>a+d.ret,0))}</b></div>` : `<div><small>Guardado na reserva</small><b>${money(res)}</b></div>`}
+        <div><small>Melhor mês</small><b>${nomeMes(best)}</b></div>
+        <div><small>Mês mais difícil</small><b style="color:${pior.sobra<0?"var(--out)":""}">${nomeMes(pior)}</b></div>
+      </div>
+      <p class="rend-note">${sobra>=0
+        ? `Em ${y}, ${P("vocês ficaram","você ficou")} com <b>${money(sobra)}</b> a mais do que gastaram, cerca de <b>${money(Math.max(0,media))}</b> por mês.`
+        : `Em ${y}, os gastos passaram o que entrou em <b>${money(-sobra)}</b>. Toque nos meses negativos para ver o que pesou.`} ${cmp}</p>`;
+  }
+
+  function openMes(k){
+    const w = effW(), d = mesDados(k, w), [yy, mm] = k.split("-").map(Number);
+    const isEmp = w==="empresa";
+    // média das categorias nos outros meses do ano com lançamentos
+    const outros = anoDados(yy, w).filter(x=>x.n>0 && x.k!==k);
+    const mediaCat = c => outros.length ? outros.reduce((a,x)=>a+(x.cats[c]||0),0)/outros.length : 0;
+    const mediaEnt = outros.length ? outros.reduce((a,x)=>a+x.ent,0)/outros.length : 0;
+    const mediaSai = outros.length ? outros.reduce((a,x)=>a+x.sai,0)/outros.length : 0;
+    $("mesTitle").textContent = `${cap(MESES_L[mm-1])} de ${yy}`;
+    $("mesHint").textContent = w==="total" ? "casa + empresa" : w==="empresa" ? empName() : "pessoal";
+    const sg = v => (v<0?"− ":"")+money(Math.abs(v));
+    const cats = Object.entries(d.cats).sort((a,b)=>b[1]-a[1]);
+    const acima = cats.map(([c,v])=>({c, v, m: mediaCat(c.replace(/ \(.*\)$/,"") === c ? c : c), dif: v - mediaCat(c)})).filter(x=>x.dif > Math.max(30, mediaSai*0.03)).sort((a,b)=>b.dif-a.dif);
+    let html = `<div class="mes-sum num">
+      <div><small>${isEmp?"Faturou":"Entrou"}</small><b>${money(d.ent)}</b></div>
+      <div><small>${isEmp?"Despesas":"Saiu"}</small><b>${money(d.sai)}</b></div>
+      <div><small>${isEmp?"Lucro":"Sobrou"}</small><b style="color:${d.sobra<0?"var(--out)":"var(--in)"}">${sg(d.sobra)}</b></div></div>`;
+    if(d.sobra<0){
+      html += `<p class="tip">Neste mês saiu <b>${money(-d.sobra)}</b> a mais do que entrou.${outros.length && d.ent < mediaEnt-0.5 ? ` Também entrou <b>${money(mediaEnt-d.ent)}</b> a menos que a média dos outros meses.` : ""}</p>`;
+    } else if(outros.length && d.sai > mediaSai+0.5){
+      html += `<p class="tip">O mês fechou positivo, mas os gastos ficaram <b>${money(d.sai-mediaSai)}</b> acima da média dos outros meses.</p>`;
+    }
+    if(acima.length && outros.length){
+      const corte = acima.slice(0,3).reduce((a,x)=>a+x.dif,0);
+      html += `<span class="sub">O que mais pesou (comparado com a média)</span><div class="why">` + acima.slice(0,5).map(x=>`<div class="why-row"><div class="ci">${catIcon(x.c.replace(/ \(.*\)$/,""))}</div>
+        <div><b>${esc(x.c)}</b><small class="up num">${money(x.dif)} acima da média (${money(mediaCat(x.c))})</small></div><div class="v num">${money(x.v)}</div></div>`).join("") + `</div>`;
+      html += `<p class="tip">Se ${acima.length>1?"essas categorias":"essa categoria"} ficassem na média, o mês teria fechado em <b>${sg(d.sobra + corte)}</b>. Uma boa ideia é usar ${acima.length>1?`<b>${esc(acima[0].c)}</b>`:"ela"} como desafio do próximo mês.</p>`;
+    } else if(cats.length){
+      html += `<span class="sub">Para onde foi o dinheiro</span><div class="why">` + cats.slice(0,5).map(([c,v])=>`<div class="why-row"><div class="ci">${catIcon(c.replace(/ \(.*\)$/,""))}</div>
+        <div><b>${esc(c)}</b><small class="num">${d.sai?Math.round(v/d.sai*100):0}% das saídas</small></div><div class="v num">${money(v)}</div></div>`).join("") + `</div>`;
+    }
+    const top = d.saidas.slice().sort((a,b)=>b.valor-a.valor).slice(0,3);
+    if(top.length) html += `<span class="sub">Maiores gastos</span><div class="items">${top.map(x=>itemHTML(x)).join("")}</div>`;
+    $("mesBody").innerHTML = html;
+    $("mesBody").style.display = "flex"; $("mesBody").style.flexDirection = "column"; $("mesBody").style.gap = "12px";
+    $("mesGo").onclick = ()=>{ $("mesScrim").hidden = true; view = new Date(yy, mm-1, 1); go("lancamentos"); };
+    $("mesScrim").hidden = false;
+  }
+  $("yChart") && document.addEventListener("click", e=>{
+    const b = e.target.closest("#yChart [data-mes], #yList [data-mes]"); if(!b) return;
+    openMes(b.dataset.mes);
+  });
+  $("mesClose").onclick = ()=>{ $("mesScrim").hidden = true; };
+  $("mesScrim").addEventListener("click", e=>{ if(e.target===$("mesScrim")) $("mesScrim").hidden = true; });
+  $("prevY").onclick = ()=>{ anoView--; renderAno(); };
+  $("nextY").onclick = ()=>{ anoView++; renderAno(); };
 
   function renderTotal(mk){
     const it = rawAll.filter(x=>x.data.startsWith(mk));
@@ -1927,7 +2200,7 @@ input::placeholder{color:var(--faint)}
   $("fab").onclick=()=>openSheet();
   $("fCancel").onclick=closeSheet;
   $("scrim").addEventListener("click", e=>{ if(e.target===$("scrim")) closeSheet(); });
-  document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeSheet(); $("cfgScrim").hidden=true; $("goalScrim").hidden=true; $("fixScrim").hidden=true; } });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeSheet(); $("cfgScrim").hidden=true; $("goalScrim").hidden=true; $("fixScrim").hidden=true; $("mesScrim").hidden=true; } });
 
   function addMonths(dateStr, i){
     const [y,m,d] = dateStr.split("-").map(Number);
